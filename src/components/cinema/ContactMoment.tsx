@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
-  Clock,
   FileText,
   Github,
   Linkedin,
@@ -17,8 +16,7 @@ import { SectionId } from '../../hooks/useActiveSection';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 /**
- * Configurable resume PDF path — drop your final PDF at `public/resume.pdf`
- * or update this constant when ready.
+ * Public resume PDF path placed at `public/resume.pdf`.
  */
 export const CONTACT_RESUME_PDF_PATH = '/resume.pdf';
 
@@ -93,8 +91,6 @@ function ChannelIcon({ id }: { id: ContactEntry['id'] }) {
 
 export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
   const reducedMotion = useReducedMotion();
-  const [resumeAvailable, setResumeAvailable] = useState<boolean | null>(null);
-  const [showComingSoon, setShowComingSoon] = useState(false);
 
   // Background, light sweep & decorative golden ribbons
   const warmGlowRef = useRef<HTMLDivElement>(null);
@@ -128,23 +124,6 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
   const closingActionsRef = useRef<HTMLDivElement>(null);
 
   const tlRef = useRef<gsap.core.Timeline | null>(null);
-
-  // Check whether configurable resume PDF exists
-  useEffect(() => {
-    let mounted = true;
-    fetch(CONTACT_RESUME_PDF_PATH, { method: 'HEAD' })
-      .then((res) => {
-        if (!mounted) return;
-        const ct = res.headers.get('content-type') ?? '';
-        setResumeAvailable(res.ok && ct.toLowerCase().includes('pdf'));
-      })
-      .catch(() => {
-        if (mounted) setResumeAvailable(false);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const prepPathStroke = (el: SVGPathElement | null, fallbackLen = 400) => {
     if (!el) return fallbackLen;
@@ -675,42 +654,17 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
             ))}
           </nav>
 
-          {/* Prominent VIEW RESUME Button (Configurable Path + Graceful Coming Soon) */}
+          {/* Prominent VIEW RESUME Button */}
           <div ref={resumeWrapRef} className="mt-5 flex flex-wrap items-center gap-3.5">
-            {resumeAvailable ? (
-              <a
-                href={CONTACT_RESUME_PDF_PATH}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="champagne-nav-btn paint-cta-sheen group inline-flex items-center gap-2.5 rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-all hover:-translate-y-0.5 hover:text-gold-light focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                <FileText className="h-4 w-4 text-gold-light" aria-hidden="true" />
-                <span>VIEW RESUME →</span>
-              </a>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setShowComingSoon((v) => !v)}
-                  className="champagne-nav-btn paint-cta-sheen group inline-flex cursor-pointer items-center gap-2.5 rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-all hover:-translate-y-0.5 hover:text-gold-light focus-visible:ring-2 focus-visible:ring-gold"
-                >
-                  <FileText className="h-4 w-4 text-gold-light" aria-hidden="true" />
-                  <span>VIEW RESUME →</span>
-                </button>
-
-                <span
-                  role="status"
-                  className={`glass-maroon inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
-                    showComingSoon
-                      ? 'border-[#efe0bb]/75 text-ivory shadow-[0_0_18px_rgba(232,206,152,0.28)]'
-                      : 'text-gold-light/95'
-                  }`}
-                >
-                  <Clock className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
-                  <span>Resume coming soon</span>
-                </span>
-              </>
-            )}
+            <a
+              href={CONTACT_RESUME_PDF_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="champagne-nav-btn paint-cta-sheen group inline-flex items-center gap-2.5 rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-all hover:-translate-y-0.5 hover:text-gold-light focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <FileText className="h-4 w-4 text-gold-light" aria-hidden="true" />
+              <span>VIEW RESUME →</span>
+            </a>
           </div>
 
           {/* Final Artistic Closing Interaction */}

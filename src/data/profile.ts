@@ -293,9 +293,9 @@ export const PROFILE: ProfileData = {
     alt: 'Portrait of Preksha AP, B.E. Artificial Intelligence and Data Science student and aspiring engineer',
   },
   resume: {
-    available: false,
-    url: null,
-    placeholderNote: 'Place resume PDF at public/assets/Preksha-AP-Resume.pdf to enable direct download.',
+    available: true,
+    url: '/resume.pdf',
+    placeholderNote: '',
   },
   contact: [
     {
