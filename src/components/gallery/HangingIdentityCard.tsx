@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import gsap from 'gsap';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -63,26 +63,26 @@ function CalendarCardFaceContent({
 
       {/* Editorial Card Typography */}
       <div className="relative z-10">
-        <div className="flex items-center justify-between gap-2 border-b border-maroon/15 pb-1.5 sm:pb-2">
-          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-maroon/85 sm:tracking-[0.26em]">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-maroon/15 pb-1.5 sm:gap-2 sm:pb-2">
+          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-maroon/85 sm:tracking-[0.26em]">
             {identity.canLabel}
           </span>
           <span
-            className={`font-editorial-italic inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-colors duration-200 sm:text-xs ${
+            className={`font-editorial-italic inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition-colors duration-200 sm:text-xs ${
               isLastIdentity
                 ? 'border-maroon/40 bg-maroon/15 text-maroon group-hover:bg-maroon group-hover:text-ivory'
                 : 'border-maroon/15 bg-maroon/[0.06] text-[#7d581c] group-hover:border-maroon/30 group-hover:bg-maroon/10 group-hover:text-maroon'
             }`}
           >
-            {isLastIdentity ? 'Enter Next Chapter →' : 'Click to discover →'}
+            {isLastIdentity ? 'Enter Next Chapter →' : 'Tap to flip →'}
           </span>
         </div>
 
-        <h3 className="font-display mt-2 text-xl font-bold tracking-[0.04em] text-maroon sm:mt-3 sm:text-[1.85rem]">
+        <h3 className="font-display mt-1.5 text-lg font-bold tracking-[0.04em] text-maroon sm:mt-3 sm:text-[1.85rem]">
           {identity.cardHeadline}
         </h3>
 
-        <p className="mt-1.5 text-xs font-medium leading-snug text-[#3a2220] sm:mt-2 sm:text-sm sm:leading-relaxed">
+        <p className="mt-1 text-xs font-medium leading-snug text-[#3a2220] sm:mt-2 sm:text-sm sm:leading-relaxed">
           {identity.supportingText}
         </p>
       </div>
@@ -109,9 +109,21 @@ export const HangingIdentityCard = forwardRef<HangingCardHandle, HangingIdentity
 
     const swingRigRef = useRef<HTMLDivElement>(null);
     const flipPageRef = useRef<HTMLDivElement>(null);
+    const flipFrontRef = useRef<HTMLDivElement>(null);
+    const flipBackRef = useRef<HTMLDivElement>(null);
     const underShadowRef = useRef<HTMLDivElement>(null);
     const stringsRef = useRef<HTMLDivElement>(null);
     const activeTlRef = useRef<gsap.core.Timeline | null>(null);
+
+    useEffect(() => {
+      if (flipPageRef.current) {
+        gsap.set(flipPageRef.current, { z: 8, rotationX: 0 });
+      }
+      return () => {
+        activeTlRef.current?.kill();
+        activeTlRef.current = null;
+      };
+    }, []);
 
     useImperativeHandle(ref, () => ({
       playCalendarFlip(nextIdentity, onComplete) {
@@ -119,10 +131,12 @@ export const HangingIdentityCard = forwardRef<HangingCardHandle, HangingIdentity
 
         const swingRig = swingRigRef.current;
         const flipPage = flipPageRef.current;
+        const flipFront = flipFrontRef.current;
+        const flipBack = flipBackRef.current;
         const underShadow = underShadowRef.current;
         const strings = stringsRef.current;
 
-        if (reducedMotion || !swingRig || !flipPage || !underShadow) {
+        if (reducedMotion || !swingRig || !flipPage || !flipFront || !flipBack || !underShadow) {
           onComplete?.();
           return;
         }
@@ -131,7 +145,8 @@ export const HangingIdentityCard = forwardRef<HangingCardHandle, HangingIdentity
           setFlipState({ outgoing: identity, incoming: nextIdentity });
         });
 
-        gsap.set(flipPage, { rotationX: 0, opacity: 1, z: 2 });
+        gsap.set(flipPage, { rotationX: 0, opacity: 1, z: 8 });
+        gsap.set([flipFront, flipBack], { opacity: 1 });
         gsap.set(underShadow, { opacity: 0.42 });
 
         const tl = gsap.timeline({
@@ -140,7 +155,8 @@ export const HangingIdentityCard = forwardRef<HangingCardHandle, HangingIdentity
             flushSync(() => {
               setFlipState(null);
             });
-            gsap.set(flipPage, { rotationX: 0, opacity: 1, z: 2 });
+            gsap.set(flipPage, { rotationX: 0, opacity: 1, z: 8 });
+            gsap.set([flipFront, flipBack], { opacity: 1 });
             gsap.set(underShadow, { opacity: 0 });
             gsap.set(swingRig, { rotationX: 0, rotationZ: 0, y: 0, opacity: 1 });
             onComplete?.();
@@ -148,11 +164,13 @@ export const HangingIdentityCard = forwardRef<HangingCardHandle, HangingIdentity
         });
         activeTlRef.current = tl;
 
-        tl.to(flipPage, { rotationX: 88, duration: 0.42, ease: 'power2.in' }, 0)
+        tl.to(flipPage, { rotationX: 90, duration: 0.42, ease: 'power2.in' }, 0)
           .to(underShadow, { opacity: 0.14, duration: 0.42, ease: 'power2.out' }, 0)
+          .set(flipFront, { opacity: 0 }, 0.42)
           .to(flipPage, { rotationX: 165, duration: 0.48, ease: 'power2.out' }, 0.42)
           .to(underShadow, { opacity: 0, duration: 0.25, ease: 'power1.out' }, 0.42)
-          .to(flipPage, { rotationX: 182, opacity: 0, duration: 0.22, ease: 'power1.inOut' }, 0.9)
+          .to(flipPage, { rotationX: 180, duration: 0.22, ease: 'power1.inOut' }, 0.9)
+          .to(flipBack, { opacity: 0, duration: 0.2, ease: 'power1.inOut' }, 0.92)
           .to(swingRig, { rotationX: -6.5, rotationZ: 1.3, duration: 0.16, ease: 'power1.out' }, 0.76)
           .to(swingRig, { rotationX: 3.4, rotationZ: -0.75, duration: 0.16, ease: 'sine.inOut' }, 0.92)
           .to(swingRig, { rotationX: -1.4, rotationZ: 0.3, duration: 0.15, ease: 'sine.inOut' }, 1.08)
@@ -209,8 +227,14 @@ export const HangingIdentityCard = forwardRef<HangingCardHandle, HangingIdentity
         if (swingRigRef.current) {
           gsap.set(swingRigRef.current, { rotationX: 0, rotationZ: 0, y: 0, opacity: 1 });
         }
+        if (flipFrontRef.current) {
+          gsap.set(flipFrontRef.current, { opacity: 1 });
+        }
+        if (flipBackRef.current) {
+          gsap.set(flipBackRef.current, { opacity: 1 });
+        }
         if (flipPageRef.current) {
-          gsap.set(flipPageRef.current, { rotationX: 0, opacity: 1, z: 2 });
+          gsap.set(flipPageRef.current, { rotationX: 0, opacity: 1, z: 8 });
         }
         if (underShadowRef.current) {
           gsap.set(underShadowRef.current, { opacity: 0 });
@@ -271,101 +295,113 @@ export const HangingIdentityCard = forwardRef<HangingCardHandle, HangingIdentity
                 : `${identity.canLabel} — ${identity.cardHeadline}. Click to discover next identity.`
             }
             className="group relative flex w-full cursor-pointer flex-col items-center justify-center rounded-[14px] text-left transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-wait"
-            style={{ transformStyle: 'preserve-3d' }}
           >
-            {/* Subtle stacked card edge peeking at the bottom */}
+            {/* Non-button 3D Perspective Stage so Chromium preserves 3D depth stacking reliably */}
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-1.5 -bottom-1.5 top-2 rounded-[14px] border border-gold/45 bg-[#d9c198] shadow-lg"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0.5 -bottom-0.5 top-1 rounded-[14px] border border-gold/55 bg-[#e8d5b3] shadow-md"
-            />
-
-            {/* Top-Edge Hinged Calendar Stack */}
-            <div
-              ref={swingRigRef}
               className="relative w-full"
-              style={{ transformOrigin: '50% 0%', transformStyle: 'preserve-3d' }}
+              style={{ perspective: '1300px', transformStyle: 'preserve-3d' }}
             >
-              {/* BASE PAGE */}
+              {/* Subtle stacked card edges seated BEHIND the active surface in Z-space */}
               <div
-                className={`relative z-10 w-full overflow-hidden rounded-[14px] border bg-gradient-to-br from-[#fcf6ea] via-[#f4e8d2] to-[#ead7b7] px-5 pb-4 pt-6 shadow-[0_28px_54px_-12px_rgba(0,0,0,0.84),0_12px_24px_-8px_rgba(45,10,16,0.6),inset_0_1px_0_rgba(255,255,255,0.92)] transition-all duration-300 group-hover:border-gold-light group-hover:shadow-[0_32px_62px_-12px_rgba(0,0,0,0.9),0_0_26px_rgba(215,183,120,0.28)] sm:px-8 sm:pb-6 sm:pt-7 ${
-                  isLastIdentity ? 'border-gold-light ring-1 ring-gold-light/55' : 'border-gold/80'
-                }`}
-              >
-                <CalendarCardFaceContent
-                  identity={baseIdentity}
-                  isLastIdentity={!flipState && isLastIdentity}
-                />
-
-                <div
-                  ref={underShadowRef}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-[#2b0b10]/45 via-[#2b0b10]/20 to-transparent opacity-0"
-                />
-              </div>
-
-              {/* FLIPPING FRONT PAGE */}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-1.5 -bottom-1.5 top-2 rounded-[14px] border border-gold/45 bg-[#d9c198] shadow-lg"
+                style={{ transform: 'translateZ(-14px)' }}
+              />
               <div
-                ref={flipPageRef}
-                aria-hidden={Boolean(flipState)}
-                className="pointer-events-none absolute inset-0 z-20 w-full"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0.5 -bottom-0.5 top-1 rounded-[14px] border border-gold/55 bg-[#e8d5b3] shadow-md"
+                style={{ transform: 'translateZ(-7px)' }}
+              />
+
+              {/* Top-Edge Hinged Calendar Stack */}
+              <div
+                ref={swingRigRef}
+                className="relative w-full"
                 style={{
                   transformOrigin: '50% 0%',
                   transformStyle: 'preserve-3d',
                 }}
               >
+                {/* BASE PAGE */}
                 <div
-                  className="absolute inset-0 overflow-hidden rounded-[14px] border border-gold/80 bg-gradient-to-br from-[#fcf6ea] via-[#f4e8d2] to-[#ead7b7] px-5 pb-4 pt-6 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.92)] transition-all duration-300 group-hover:border-gold-light sm:px-8 sm:pb-6 sm:pt-7"
-                  style={{ backfaceVisibility: 'hidden' }}
+                  className={`relative z-10 w-full rounded-[14px] border bg-gradient-to-br from-[#fcf6ea] via-[#f4e8d2] to-[#ead7b7] px-4 pb-3.5 pt-5 shadow-[0_28px_54px_-12px_rgba(0,0,0,0.84),0_12px_24px_-8px_rgba(45,10,16,0.6),inset_0_1px_0_rgba(255,255,255,0.92)] transition-all duration-300 group-hover:border-gold-light group-hover:shadow-[0_32px_62px_-12px_rgba(0,0,0,0.9),0_0_26px_rgba(215,183,120,0.28)] group-active:scale-[0.985] sm:px-8 sm:pb-6 sm:pt-7 ${
+                    isLastIdentity ? 'border-gold-light ring-1 ring-gold-light/55' : 'border-gold/80'
+                  }`}
                 >
                   <CalendarCardFaceContent
-                    identity={frontIdentity}
+                    identity={baseIdentity}
                     isLastIdentity={!flipState && isLastIdentity}
+                  />
+
+                  <div
+                    ref={underShadowRef}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-20 rounded-[14px] bg-gradient-to-b from-[#2b0b10]/45 via-[#2b0b10]/20 to-transparent opacity-0"
                   />
                 </div>
 
-                {/* Back Face visible past 90° rotation */}
+                {/* FLIPPING FRONT PAGE (z:8 managed by GSAP so React re-renders never overwrite transforms) */}
                 <div
-                  className="absolute inset-0 flex flex-col items-center justify-between overflow-hidden rounded-[14px] border border-[#b8924a]/80 bg-gradient-to-br from-[#ecdcbe] via-[#dec69f] to-[#ccb082] px-6 py-4 shadow-[inset_0_0_32px_rgba(94,29,36,0.14)]"
+                  ref={flipPageRef}
+                  aria-hidden={Boolean(flipState)}
+                  className="pointer-events-none absolute inset-0 z-20 w-full"
                   style={{
-                    backfaceVisibility: 'hidden',
-                    transform: 'rotateX(180deg)',
+                    transformOrigin: '50% 0%',
+                    transformStyle: 'preserve-3d',
                   }}
                 >
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-2.5 rounded-[9px] border border-maroon/15"
-                  />
-                  <div className="relative z-10 flex w-full items-center justify-between opacity-55">
-                    <span className="text-[9px] font-semibold uppercase tracking-[0.26em] text-maroon">
-                      The Living Canvas
-                    </span>
-                    <span className="font-editorial-italic text-xs text-maroon">
-                      Preksha AP
-                    </span>
-                  </div>
-                  <div className="relative z-10 my-auto flex flex-col items-center text-center opacity-45">
-                    <span className="h-px w-20 bg-maroon/40" />
-                    <span className="font-display mt-2 text-xs font-semibold uppercase tracking-[0.28em] text-maroon">
-                      Chapter Page
-                    </span>
-                    <span className="mt-2 h-px w-20 bg-maroon/40" />
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className="relative z-10 flex w-full justify-between px-8"
+                    ref={flipFrontRef}
+                    className="absolute inset-0 overflow-hidden rounded-[14px] border border-gold/80 bg-gradient-to-br from-[#fcf6ea] via-[#f4e8d2] to-[#ead7b7] px-4 pb-3.5 pt-5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.92)] transition-all duration-300 group-hover:border-gold-light sm:px-8 sm:pb-6 sm:pt-7"
+                    style={{ backfaceVisibility: 'hidden' }}
                   >
-                    {[0, 1].map((eyelet) => (
-                      <span
-                        key={eyelet}
-                        className="flex h-3 w-3 items-center justify-center rounded-full border border-[#8e6b2f] bg-[#2a0b10] shadow-inner ring-1 ring-gold-light/65 sm:h-3.5 sm:w-3.5"
-                      >
-                        <span className="h-1 w-1 rounded-full bg-gold-light/85" />
+                    <CalendarCardFaceContent
+                      identity={frontIdentity}
+                      isLastIdentity={!flipState && isLastIdentity}
+                    />
+                  </div>
+
+                  {/* Back Face visible past 90° rotation */}
+                  <div
+                    ref={flipBackRef}
+                    className="absolute inset-0 flex flex-col items-center justify-between overflow-hidden rounded-[14px] border border-[#b8924a]/90 bg-gradient-to-br from-[#eeddbb] via-[#dfc496] to-[#cca972] px-6 py-4 shadow-[inset_0_0_34px_rgba(94,29,36,0.16)]"
+                    style={{
+                      backfaceVisibility: 'hidden',
+                      transform: 'rotateX(180deg)',
+                    }}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-2.5 rounded-[9px] border border-maroon/20"
+                    />
+                    <div className="relative z-10 flex w-full items-center justify-between opacity-75">
+                      <span className="text-[9px] font-semibold uppercase tracking-[0.26em] text-maroon">
+                        The Living Canvas
                       </span>
-                    ))}
+                      <span className="font-editorial-italic text-xs text-maroon">
+                        Preksha AP
+                      </span>
+                    </div>
+                    <div className="relative z-10 my-auto flex flex-col items-center text-center opacity-70">
+                      <span className="h-px w-20 bg-maroon/45" />
+                      <span className="font-display mt-2 text-xs font-semibold uppercase tracking-[0.28em] text-maroon">
+                        Chapter Page
+                      </span>
+                      <span className="mt-2 h-px w-20 bg-maroon/45" />
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="relative z-10 flex w-full justify-between px-8"
+                    >
+                      {[0, 1].map((eyelet) => (
+                        <span
+                          key={eyelet}
+                          className="flex h-3 w-3 items-center justify-center rounded-full border border-[#8e6b2f] bg-[#2a0b10] shadow-inner ring-1 ring-gold-light/65 sm:h-3.5 sm:w-3.5"
+                        >
+                          <span className="h-1 w-1 rounded-full bg-gold-light/85" />
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

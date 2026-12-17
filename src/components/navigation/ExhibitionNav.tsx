@@ -23,10 +23,10 @@ export function ExhibitionNav({
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e2c588]/30 bg-gradient-to-b from-[#3d1019]/52 to-[#1c060b]/58 shadow-[0_12px_36px_-14px_rgba(0,0,0,0.82),inset_0_-1px_0_rgba(239,224,187,0.14)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e2c588]/30 bg-gradient-to-b from-[#3d1019]/62 to-[#1c060b]/68 pt-[env(safe-area-inset-top)] shadow-[0_12px_36px_-14px_rgba(0,0,0,0.82),inset_0_-1px_0_rgba(239,224,187,0.14)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300">
       <nav
         aria-label="Primary portfolio navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8"
+        className="mx-auto flex max-w-7xl items-center justify-between px-3.5 py-2 sm:px-6 sm:py-2.5 lg:px-8"
       >
         <a
           href="#home"
@@ -34,9 +34,9 @@ export function ExhibitionNav({
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="group flex shrink-0 items-baseline gap-2.5 whitespace-nowrap rounded-sm px-1 py-0.5 text-ivory transition-colors hover:text-gold-light"
+          className="group flex min-w-0 shrink-0 items-baseline gap-2 whitespace-nowrap rounded-sm px-1 py-0.5 text-ivory transition-colors hover:text-gold-light"
         >
-          <span className="font-display text-lg font-semibold tracking-[0.14em] sm:text-xl">
+          <span className="font-display text-base font-semibold tracking-[0.12em] sm:text-xl sm:tracking-[0.14em]">
             {PROFILE.professionalName}
           </span>
           <span className="hidden text-[11px] font-medium tracking-[0.08em] text-gold-light/85 xl:inline">
@@ -79,7 +79,7 @@ export function ExhibitionNav({
             aria-expanded={mobileOpen}
             aria-controls="mobile-exhibition-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex items-center justify-center rounded-md p-2 text-ivory transition-colors hover:bg-white/10"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#e2c588]/30 bg-[#3d1019]/45 p-2 text-gold-light transition-colors hover:bg-[#541824]/65 hover:text-ivory active:scale-95"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -98,9 +98,9 @@ export function ExhibitionNav({
       {mobileOpen && (
         <div
           id="mobile-exhibition-menu"
-          className="glass-maroon-strong border-b border-[#e2c588]/35 px-4 pb-5 pt-2 text-ivory shadow-2xl lg:hidden"
+          className="glass-maroon-strong max-h-[calc(100dvh-3.75rem-env(safe-area-inset-top))] overflow-y-auto border-b border-[#e2c588]/35 px-4 pb-5 pt-2.5 text-ivory shadow-2xl lg:hidden"
         >
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             {NAV_SECTIONS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -112,16 +112,24 @@ export function ExhibitionNav({
                     handleLinkClick(item.id);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium tracking-wider transition-colors ${
-                    isActive ? 'bg-maroon/70 text-gold-light' : 'text-ivory/85 hover:bg-white/5'
+                  className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold uppercase tracking-[0.14em] transition-all active:scale-[0.99] ${
+                    isActive
+                      ? 'border border-[#e2c588]/50 bg-[#541824]/65 text-gold-light shadow-[inset_0_1px_0_rgba(248,240,228,0.2)]'
+                      : 'border border-transparent text-ivory/88 hover:bg-white/5 hover:text-gold-light'
                   }`}
                 >
                   <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-gold-light shadow-[0_0_8px_rgba(232,206,152,0.85)]"
+                    />
+                  )}
                 </a>
               );
             })}
-            <div className="mt-2 px-1">
-              <ResumeButton variant="pill" />
+            <div className="mt-2 border-t border-gold/20 px-0.5 pt-3">
+              <ResumeButton variant="pill" className="w-full justify-center" />
             </div>
           </div>
         </div>

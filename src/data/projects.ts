@@ -20,8 +20,10 @@ export interface ProjectRecord {
   problem: string;
   solution: string;
   contribution: string;
+  solutionLabel?: string;
+  contributionLabel?: string;
   status: ProjectStatus;
-  repository: string;
+  repository: string | null;
   repositoryNote?: string;
   liveDemo?: string;
   screenshots: string[];
@@ -194,6 +196,55 @@ export const PROJECTS: ProjectRecord[] = [
     attributionNote:
       'Additional portfolio build demonstrated via supplied walkthrough video (separate from resume entries).',
     caseStudySections: [],
+  },
+  {
+    id: 'anvaya',
+    title: 'Anvaya',
+    category: 'Offline-First Bilingual AI Learning Assistant',
+    description:
+      'Collaborative offline-first, bilingual (English & Kannada) AI learning assistant for rural and government school classrooms—pairing context-aware math lessons with local NCERT textbook RAG over classroom Wi-Fi.',
+    problem:
+      'Rural and government school classrooms often lack dependable cloud internet connectivity and bilingual contextual practice tools tailored to Classes 6–10 students.',
+    solutionLabel: 'Project Goals',
+    solution:
+      'Deliver classroom learning over local laptop Wi-Fi with zero cloud AI dependencies during use: Path A turns photos of everyday objects into deterministic Python math lessons and BKT-adaptive quizzes (Classes 6–8), while Path B enables grounded English/Kannada NCERT textbook Q&A with page citations (Classes 6–10).',
+    contributionLabel: 'Collaboration & Status',
+    contribution:
+      'Collaborative project I am currently joining as a contributor. Existing codebase architecture and modules were built in the collaborative repository prior to my commits; I have not authored any of the existing features yet and am beginning my contributions now.',
+    status: 'In Progress',
+    repository: null,
+    screenshots: [],
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'Vite & Vite PWA',
+      'React Router',
+      'Python',
+      'FastAPI',
+      'SQLite (WAL)',
+      'Pydantic',
+      'Ollama (Gemma 4 & Nomic)',
+      'Local Vector RAG',
+      'BKT Adaptive Engine',
+      'Pytest',
+    ],
+    featured: true,
+    attributionNote:
+      'Collaborative project currently in progress — joining as a contributor. Existing capabilities belong to the collaborative team codebase; personal contributions are starting now.',
+    caseStudySections: [
+      {
+        key: 'overview',
+        label: 'Project Overview',
+        content:
+          'ANVAYA ("The World Is Your Classroom") runs locally on a teacher’s laptop over classroom Wi-Fi with separated Student and Teacher workflows, privacy-minimal student profiles, and in-memory photo handling so raw student photos are never saved to disk or SQLite.',
+      },
+      {
+        key: 'architecture',
+        label: 'Verified Technical Architecture',
+        content:
+          'Built with a React 19 + TypeScript + Vite PWA frontend proxying /api requests to a Python FastAPI backend and SQLite (WAL) database, paired with loopback-only Ollama inference (gemma4:e4b vision/explanations and nomic-embed-text embeddings), deterministic Python math engines, Bayesian Knowledge Tracing (BKT), and pypdf/cosine-similarity NCERT RAG.',
+      },
+    ],
   },
   {
     id: 'fitprofile',

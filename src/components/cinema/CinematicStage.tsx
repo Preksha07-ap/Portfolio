@@ -123,7 +123,7 @@ export function CinematicStage({
         .fromTo(
           wipeLayerRef.current,
           { xPercent: 105, autoAlpha: 1 },
-          { xPercent: -105, duration: 8, ease: 'power2.inOut' },
+          { xPercent: -105, duration: 8, ease: 'power2.inOut', immediateRender: false },
           29,
         )
         .set(wipeLayerRef.current, { autoAlpha: 0 }, 38)
@@ -214,7 +214,7 @@ export function CinematicStage({
             activeSection === 'about' ? 'pointer-events-auto z-20' : 'pointer-events-none z-10'
           }`}
         >
-          <div ref={aboutLayerRef} className="h-full w-full will-change-transform">
+          <div ref={aboutLayerRef} className="invisible opacity-0 h-full w-full will-change-transform">
             <AboutMoment active={activeSection === 'about'} onNavigate={onNavigate} />
           </div>
         </section>
@@ -223,7 +223,7 @@ export function CinematicStage({
         <div
           ref={wipeLayerRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-gradient-to-r from-[#3b1116] via-maroon to-[#231210] shadow-2xl"
+          className="invisible opacity-0 pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-gradient-to-r from-[#3b1116] via-maroon to-[#231210] shadow-2xl"
         >
           <div className="glass-warm rounded-xl px-10 py-6 text-center">
             <p className="font-display text-xs uppercase tracking-[0.35em] text-gold-light">
@@ -243,7 +243,7 @@ export function CinematicStage({
             activeSection === 'projects' ? 'pointer-events-auto z-20' : 'pointer-events-none z-10'
           }`}
         >
-          <div ref={projectsLayerRef} className="h-full w-full will-change-transform">
+          <div ref={projectsLayerRef} className="invisible opacity-0 h-full w-full will-change-transform">
             <ProjectsMoment onNavigate={onNavigate} />
           </div>
         </section>
@@ -258,7 +258,7 @@ export function CinematicStage({
               : 'pointer-events-none invisible z-0'
           }`}
         >
-          <div ref={skillsLayerRef} className="h-full w-full will-change-transform">
+          <div ref={skillsLayerRef} className="invisible opacity-0 h-full w-full will-change-transform">
             <SkillsMoment active={activeSection === 'skills'} onNavigate={onNavigate} />
           </div>
         </section>
@@ -273,7 +273,7 @@ export function CinematicStage({
               : 'pointer-events-none invisible z-0'
           }`}
         >
-          <div ref={sketchbookLayerRef} className="h-full w-full bg-[#16070a] will-change-transform">
+          <div ref={sketchbookLayerRef} className="invisible opacity-0 h-full w-full bg-[#16070a] will-change-transform">
             <JourneyTimeline active={activeSection === 'sketchbook'} onNavigate={onNavigate} />
           </div>
         </section>
@@ -286,7 +286,7 @@ export function CinematicStage({
             activeSection === 'contact' ? 'pointer-events-auto z-20' : 'pointer-events-none z-10'
           }`}
         >
-          <div ref={contactLayerRef} className="h-full w-full will-change-transform">
+          <div ref={contactLayerRef} className="invisible opacity-0 h-full w-full will-change-transform">
             <ContactMoment active={activeSection === 'contact'} onNavigate={onNavigate} />
           </div>
         </section>
@@ -299,7 +299,7 @@ export function CinematicStage({
             activeSection === 'closing' ? 'pointer-events-auto z-20' : 'pointer-events-none z-10'
           }`}
         >
-          <div ref={closingLayerRef} className="h-full w-full will-change-transform">
+          <div ref={closingLayerRef} className="invisible opacity-0 h-full w-full will-change-transform">
             <ClosingMoment active={activeSection === 'closing'} onNavigate={onNavigate} />
           </div>
         </section>

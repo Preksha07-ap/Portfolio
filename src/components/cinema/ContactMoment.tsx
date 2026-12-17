@@ -363,7 +363,7 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
   }, [active, playSequence]);
 
   return (
-    <div className="maroon-canvas-surface relative flex h-full w-full items-start justify-center overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#2a0a11] via-[#160509] to-[#0b0204] px-4 pb-10 pt-16 text-ivory sm:px-8 lg:items-center lg:px-14 lg:py-14">
+    <div className="maroon-canvas-surface relative flex h-full w-full items-start justify-center overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#2a0a11] via-[#160509] to-[#0b0204] px-3.5 pb-16 pt-[calc(3.75rem+env(safe-area-inset-top))] text-ivory sm:px-8 lg:items-center lg:px-14 lg:py-14">
       {/* Subtle Breathing Radial Spotlight + Luminous Wine Curves */}
       <div
         ref={warmGlowRef}
@@ -467,10 +467,10 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
       )}
 
       {/* Main Expansive Editorial Contact Composition */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 py-2 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-5 py-1 sm:gap-8 lg:grid-cols-12 lg:gap-12 lg:py-2 xl:gap-16">
         {/* LEFT SIDE — Larger Commanding Gallery Portrait + Handwritten Golden Pen Signature */}
         <div className="flex flex-col items-center lg:col-span-5">
-          <div className="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[420px] xl:max-w-[445px]">
+          <div className="relative w-full max-w-[235px] sm:max-w-[330px] lg:max-w-[420px] xl:max-w-[445px]">
             {/* Layered Backing Gallery Planes */}
             <div
               ref={layerBackRef}
@@ -549,7 +549,7 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
         </div>
 
         {/* RIGHT SIDE — Spacious Typography, Frosted Glass Action Links, Resume & Closing Moment */}
-        <div className="glass-primary relative flex flex-col justify-center overflow-hidden rounded-2xl p-5 sm:p-7 lg:col-span-7">
+        <div className="glass-primary relative flex flex-col justify-center overflow-hidden rounded-2xl p-4 sm:p-7 lg:col-span-7">
           <span
             aria-hidden="true"
             className="glass-edge-reflection pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#efe0bb]/12 to-transparent"
@@ -578,7 +578,7 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
 
           {/* Stronger Editorial Heading ("Let's Be in Touch") */}
           <div className="mt-2">
-            <h2 className="font-display flex flex-wrap items-baseline gap-x-3 text-4xl font-bold leading-[1.06] tracking-wide text-ivory sm:text-5xl lg:text-[3.4rem] xl:text-[3.7rem]">
+            <h2 className="font-display flex flex-wrap items-baseline gap-x-2.5 text-3xl font-bold leading-[1.08] tracking-wide text-ivory sm:gap-x-3 sm:text-5xl lg:text-[3.4rem] xl:text-[3.7rem]">
               <span ref={headingWord1Ref} className="inline-block">
                 Let&apos;s Be in
               </span>
@@ -610,7 +610,7 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
           {/* Warm Editorial Invitation */}
           <p
             ref={messageRef}
-            className="font-hand mt-2 text-2xl leading-snug text-gold-light/95 sm:text-[1.75rem]"
+            className="font-hand mt-2 text-xl leading-snug text-gold-light/95 sm:text-[1.75rem]"
           >
             &ldquo;I&apos;d love to connect, collaborate, or simply chat about ideas.&rdquo;
           </p>
@@ -618,7 +618,7 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
           {/* Action-Led Clickable Contact Anchors (No Raw URL Labels) */}
           <nav
             aria-label="Contact channels"
-            className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2"
+            className="mt-4 grid grid-cols-1 gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-3.5"
           >
             {CONTACT_CHANNELS.map((item, idx) => (
               <a
@@ -630,20 +630,22 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 aria-label={`${item.platform} — ${item.actionLabel}`}
-                className="glass-maroon paint-cta-sheen group relative flex w-full cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#efe0bb]/75 hover:shadow-[0_18px_36px_-10px_rgba(0,0,0,0.88),0_0_26px_rgba(232,206,152,0.26)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+                className="glass-maroon paint-cta-sheen group relative flex min-h-[60px] w-full cursor-pointer select-none items-center justify-between gap-2.5 rounded-xl px-3.5 py-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#efe0bb]/75 hover:shadow-[0_18px_36px_-10px_rgba(0,0,0,0.88),0_0_26px_rgba(232,206,152,0.26)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light sm:gap-3 sm:px-4 sm:py-3.5"
               >
-                <div className="flex min-w-0 items-center gap-3.5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#efe0bb]/50 bg-[#f8f0e4]/[0.08] text-gold-light shadow-[0_0_16px_-4px_rgba(232,206,152,0.3)] backdrop-blur-sm transition-all duration-200 group-hover:scale-105 group-hover:border-gold-light group-hover:bg-gold group-hover:text-mahogany">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#efe0bb]/50 bg-[#f8f0e4]/[0.08] text-gold-light shadow-[0_0_16px_-4px_rgba(232,206,152,0.3)] backdrop-blur-sm transition-all duration-200 group-hover:scale-105 group-hover:border-gold-light group-hover:bg-gold group-hover:text-mahogany sm:h-11 sm:w-11">
                     <ChannelIcon id={item.id} />
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light/95">
                       {item.platform}
                     </p>
                     <p className="font-display text-base font-bold leading-snug text-ivory transition-colors group-hover:text-gold-light sm:text-lg">
                       {item.actionLabel}
                     </p>
-                    <p className="mt-0.5 text-xs leading-snug text-ivory/82">{item.description}</p>
+                    <p className="mt-0.5 break-words text-xs leading-snug text-ivory/82">
+                      {item.description}
+                    </p>
                   </div>
                 </div>
                 <ArrowUpRight
@@ -660,7 +662,7 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
               href={CONTACT_RESUME_PDF_PATH}
               target="_blank"
               rel="noopener noreferrer"
-              className="champagne-nav-btn paint-cta-sheen group inline-flex items-center gap-2.5 rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-all hover:-translate-y-0.5 hover:text-gold-light focus-visible:ring-2 focus-visible:ring-gold"
+              className="champagne-nav-btn paint-cta-sheen group inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-all hover:-translate-y-0.5 hover:text-gold-light active:scale-95 focus-visible:ring-2 focus-visible:ring-gold sm:w-auto"
             >
               <FileText className="h-4 w-4 text-gold-light" aria-hidden="true" />
               <span>VIEW RESUME →</span>
@@ -694,11 +696,11 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
                 &ldquo;Every great journey begins with a connection.&rdquo;
               </p>
 
-              <div ref={closingActionsRef} className="flex flex-wrap items-center gap-2.5">
+              <div ref={closingActionsRef} className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
                 <button
                   type="button"
                   onClick={() => onNavigate('home')}
-                  className="glass-maroon paint-cta-sheen group inline-flex cursor-pointer items-center gap-2 rounded-full border border-gold-light/65 bg-gradient-to-r from-[#3f111b]/90 to-[#270910]/90 px-4 py-2 text-xs font-semibold tracking-wide text-gold-light shadow-[0_10px_24px_-8px_rgba(0,0,0,0.85)] transition-all hover:-translate-y-0.5 hover:border-gold-light hover:text-ivory focus-visible:ring-2 focus-visible:ring-gold"
+                  className="glass-maroon paint-cta-sheen group inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-gold-light/65 bg-gradient-to-r from-[#3f111b]/90 to-[#270910]/90 px-4 py-2 text-xs font-semibold tracking-wide text-gold-light shadow-[0_10px_24px_-8px_rgba(0,0,0,0.85)] transition-all hover:-translate-y-0.5 hover:border-gold-light hover:text-ivory active:scale-95 focus-visible:ring-2 focus-visible:ring-gold sm:flex-none"
                 >
                   <RotateCcw
                     className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-rotate-45"
@@ -710,7 +712,7 @@ export function ContactMoment({ active, onNavigate }: ContactMomentProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('closing')}
-                  className="champagne-nav-btn paint-cta-sheen group inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:text-gold-light focus-visible:ring-2 focus-visible:ring-gold"
+                  className="champagne-nav-btn paint-cta-sheen group inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:text-gold-light active:scale-95 focus-visible:ring-2 focus-visible:ring-gold sm:flex-none"
                 >
                   <span className="font-editorial-italic text-sm text-gold-light">
                     Continue to Closing

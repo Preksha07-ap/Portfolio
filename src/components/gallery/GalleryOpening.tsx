@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -25,10 +25,9 @@ const IDENTITIES: HangingIdentity[] = [
     shortLabel: 'Developer',
     cardHeadline: 'DEVELOPER',
     supportingText: 'Building useful digital products and intelligent applications.',
-    photo: '/assets/photos/developer-evaluation.webp',
-    photoAlt:
-      'Preksha AP sitting with a laptop and discussing work with an evaluator',
-    photoCaption: 'Technical Review & Software Development',
+    photo: '/assets/portrait/preksha-original.jpg',
+    photoAlt: 'Portrait of Preksha AP smiling outdoors',
+    photoCaption: 'Preksha AP · Developer',
     photoTag: 'Full-Stack Engineering',
   },
   {
@@ -96,14 +95,19 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
   const reducedMotion = useReducedMotion();
   const [displayedIndex, setDisplayedIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [hintVisible, setHintVisible] = useState(true);
   const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
 
   const stageRef = useRef<HTMLDivElement>(null);
-  const leftColRef = useRef<HTMLDivElement>(null);
+  const heroHeaderRef = useRef<HTMLDivElement>(null);
+  const cardStackRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HangingCardHandle>(null);
   const photoRef = useRef<CrumplingPhotoHandle>(null);
   const prevActiveRef = useRef(active);
+  const hasCompletedSequenceRef = useRef(false);
+  const autoTimerRef = useRef<number | null>(null);
+  const triggerNextIdentityRef = useRef<() => void>(() => {});
 
   const activeIdentity = IDENTITIES[displayedIndex] ?? IDENTITIES[0];
   const isLastIdentity = displayedIndex === IDENTITIES.length - 1;
@@ -114,26 +118,31 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
       cardRef.current?.resetCard();
       photoRef.current?.resetPhoto();
       setIsTransitioning(false);
+      setHintVisible(true);
     }
     prevActiveRef.current = active;
   }, [active]);
 
-  // Preload available identity photographs immediately on mount
+  // Preload upcoming identity photographs shortly after Developer mounts so every auto-step renders smoothly
   useEffect(() => {
-    const srcs = [
-      ...IDENTITIES.map((i) => i.photo).filter((p): p is string => Boolean(p)),
-      '/assets/photos/anveshan-award.webp',
-    ];
-    srcs.forEach((src) => {
-      const preload = new Image();
-      preload.src = src;
-    });
+    const timer = window.setTimeout(() => {
+      const srcs = [
+        ...IDENTITIES.slice(1).map((i) => i.photo).filter((p): p is string => Boolean(p)),
+        '/assets/photos/anveshan-award.webp',
+      ];
+      srcs.forEach((src) => {
+        const preload = new Image();
+        preload.src = src;
+      });
+    }, 600);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (reducedMotion) {
-        gsap.set([leftColRef.current, rightColRef.current], {
+        gsap.set([heroHeaderRef.current, cardStackRef.current, rightColRef.current], {
           opacity: 1,
           y: 0,
           x: 0,
@@ -144,12 +153,16 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
 
       gsap
         .timeline({ defaults: { ease: 'power3.out' } })
-        .fromTo(leftColRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.72 })
+        .fromTo(
+          [heroHeaderRef.current, cardStackRef.current],
+          { opacity: 0.85, y: 10 },
+          { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 },
+        )
         .fromTo(
           rightColRef.current,
-          { opacity: 0, x: 22, scale: 0.96 },
-          { opacity: 1, x: 0, scale: 1, duration: 0.82 },
-          0.12,
+          { opacity: 0.85, x: 12, scale: 0.985 },
+          { opacity: 1, x: 0, scale: 1, duration: 0.5 },
+          0.06,
         );
     }, stageRef);
 
@@ -173,8 +186,16 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
   const triggerNextIdentity = () => {
     if (isTransitioning) return;
 
+    // Cancel any pending autoplay timer so manual and automatic triggers can never overlap
+    if (autoTimerRef.current !== null) {
+      window.clearTimeout(autoTimerRef.current);
+      autoTimerRef.current = null;
+    }
+    setHintVisible(false);
+
     // Special Gateway on Artist & Creative Thinker: transition into About instead of looping
     if (isLastIdentity) {
+      hasCompletedSequenceRef.current = true;
       setIsTransitioning(true);
       let remaining = 0;
       const finishGateway = () => {
@@ -210,6 +231,7 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
       remaining -= 1;
       if (remaining <= 0) {
         setIsTransitioning(false);
+        setHintVisible(true);
       }
     };
 
@@ -223,6 +245,7 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
     if (remaining === 0) {
       setDisplayedIndex(nextIndex);
       setIsTransitioning(false);
+      setHintVisible(true);
       return;
     }
 
@@ -238,11 +261,39 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
     );
   };
 
+  triggerNextIdentityRef.current = triggerNextIdentity;
+
+  // Automatic sequential progression reusing the exact manual transition handler:
+  // Developer waits 2s, each subsequent identity waits 1s after transition completion, ending in About.
+  useEffect(() => {
+    if (autoTimerRef.current !== null) {
+      window.clearTimeout(autoTimerRef.current);
+      autoTimerRef.current = null;
+    }
+
+    if (!active || isTransitioning || reducedMotion || hasCompletedSequenceRef.current) {
+      return;
+    }
+
+    const delayMs = displayedIndex === 0 ? 2000 : 1000;
+    autoTimerRef.current = window.setTimeout(() => {
+      autoTimerRef.current = null;
+      triggerNextIdentityRef.current();
+    }, delayMs);
+
+    return () => {
+      if (autoTimerRef.current !== null) {
+        window.clearTimeout(autoTimerRef.current);
+        autoTimerRef.current = null;
+      }
+    };
+  }, [active, displayedIndex, isTransitioning, reducedMotion]);
+
   return (
     <div
       ref={stageRef}
       aria-label="Preksha AP — Portfolio Introduction"
-      className="maroon-canvas-surface relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#2d0c13] via-[#19070b] to-[#0e0305] px-5 pb-3 pt-16 text-ivory sm:px-10 sm:pb-5 lg:px-14"
+      className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#19070b] bg-gradient-to-br from-[#2d0c13] via-[#19070b] to-[#0e0305] px-4 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-[calc(3.5rem+env(safe-area-inset-top))] text-ivory sm:px-10 sm:pb-5 sm:pt-16 lg:px-14"
     >
       {/* Fine Pigment Grain Overlay */}
       <div
@@ -297,24 +348,24 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
         <path d="M -20 180 C 320 260, 720 110, 1220 310" stroke="url(#openingGlassArc)" strokeWidth="1.2" />
       </svg>
 
-      {/* Main Two-Column Opening Stage */}
-      <div className="relative z-10 mx-auto my-auto grid max-h-[calc(100dvh-7.5rem)] w-full max-w-[1440px] grid-cols-1 items-center gap-3.5 overflow-y-auto py-1 sm:gap-7 lg:grid-cols-12 lg:gap-6 lg:overflow-visible">
-        {/* LEFT COLUMN — Greeting, Top-Hinged Calendar Identity Card & Core Degree */}
+      {/* Main Responsive Opening Stage (Heading above Photo on Mobile, Two-Column on Desktop) */}
+      <div className="relative z-10 mx-auto my-auto grid max-h-[calc(100dvh-7.8rem)] w-full max-w-[1440px] grid-cols-1 items-center gap-2.5 overflow-y-auto overflow-x-hidden py-0.5 sm:gap-5 lg:max-h-none lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:content-center lg:gap-x-6 lg:gap-y-2 lg:overflow-visible">
+        {/* IDENTITY HEADING BLOCK — Always Prominent at Top on Mobile, Top-Left on Desktop */}
         <div
-          ref={leftColRef}
-          className="relative z-20 order-2 flex flex-col items-center text-center lg:order-1 lg:col-span-5 lg:items-start lg:text-left"
+          ref={heroHeaderRef}
+          className="relative z-10 order-1 flex flex-col items-center text-center lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:items-start lg:text-left"
         >
           {/* THE LIVING CANVAS Eyebrow */}
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="hidden h-px w-8 bg-gold-light/75 lg:inline-block" />
-            <p className="text-[10px] font-semibold uppercase tracking-[0.36em] text-gold-light sm:text-xs">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light sm:text-xs sm:tracking-[0.36em]">
               {PROFILE.portfolioTitle}
             </p>
           </div>
 
           {/* Hi, I'm PREKSHA AP. + Travelling Maroon Paint Reveal */}
-          <div className="mt-1 flex w-full flex-col items-center lg:items-start">
-            <div className="relative flex w-full max-w-[580px] flex-wrap items-baseline justify-center gap-x-3 py-1.5 sm:py-3 lg:justify-start">
+          <div className="mt-0.5 flex w-full flex-col items-center lg:mt-1 lg:items-start">
+            <div className="relative flex w-full max-w-[580px] flex-wrap items-baseline justify-center gap-x-2 py-0.5 sm:gap-x-3 sm:py-2.5 lg:justify-start">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-x-6 inset-y-0 rounded-full bg-gold/15 blur-2xl"
@@ -329,78 +380,33 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
                 initial={
                   reducedMotion
                     ? { clipPath: 'inset(0 0% 0 0)', opacity: 1 }
-                    : { clipPath: 'inset(0 100% 0 0)', opacity: 0.94 }
+                    : { clipPath: 'inset(0 18% 0 0)', opacity: 0.94 }
                 }
                 animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
                 transition={{
-                  duration: reducedMotion ? 0 : 1.0,
-                  delay: reducedMotion ? 0 : 0.24,
+                  duration: reducedMotion ? 0 : 0.65,
+                  delay: 0,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="font-display relative z-10 text-3xl font-bold tracking-[0.06em] text-ivory drop-shadow-[0_4px_20px_rgba(14,3,5,0.95)] sm:text-5xl lg:text-[2.75rem] xl:text-[3.15rem]"
+                className="font-display relative z-10 text-[1.65rem] font-bold tracking-[0.05em] text-ivory drop-shadow-[0_4px_20px_rgba(14,3,5,0.95)] sm:text-5xl lg:text-[2.75rem] xl:text-[3.15rem]"
               >
-                <span className="font-editorial-italic gold-text-glow mr-2.5 text-2xl font-normal tracking-normal text-gold-light sm:text-4xl">
+                <span className="font-editorial-italic gold-text-glow mr-2 text-xl font-normal tracking-normal text-gold-light sm:mr-2.5 sm:text-4xl">
                   Hi, I&apos;m
                 </span>
                 <span className="gold-text-glow">{PROFILE.professionalName}.</span>
               </motion.h1>
             </div>
 
-            <p className="font-editorial-italic mt-0.5 text-base text-ivory/90 sm:text-xl">
+            <p className="font-editorial-italic text-sm text-ivory/90 sm:mt-0.5 sm:text-xl">
               I am a...
-            </p>
-          </div>
-
-          {/* Physical Top-Hinged Desk Calendar Identity Card (click directly to advance) */}
-          <HangingIdentityCard
-            ref={cardRef}
-            identity={activeIdentity}
-            pointerOffset={pointerOffset}
-            disabled={isTransitioning}
-            isLastIdentity={isLastIdentity}
-            onCardClick={triggerNextIdentity}
-          />
-
-          {/* Subtle Gateway Cue on Artist & Creative Thinker */}
-          {isLastIdentity && (
-            <motion.button
-              type="button"
-              disabled={isTransitioning}
-              onClick={triggerNextIdentity}
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="champagne-nav-btn paint-cta-sheen group mt-3 inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-gold-light transition-all hover:text-ivory disabled:opacity-60"
-            >
-              <span className="font-editorial-italic text-sm">
-                Discover the person behind the work
-              </span>
-              <motion.span
-                aria-hidden="true"
-                animate={reducedMotion ? undefined : { x: [0, 4, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <ArrowRight className="h-3.5 w-3.5 text-gold-light" />
-              </motion.span>
-            </motion.button>
-          )}
-
-          {/* Persistent Academic Degree & Focus in Translucent Burgundy Glass */}
-          <div className="glass-maroon mt-4 inline-block rounded-xl px-4 py-2.5 sm:mt-5">
-            <h2 className="font-display gold-text-glow text-base font-bold tracking-wide text-gold-light sm:text-xl">
-              B.E. Artificial Intelligence &amp; Data Science
-            </h2>
-            <p className="mt-0.5 text-[11px] font-semibold tracking-[0.05em] text-ivory/90 sm:text-[13px]">
-              AI &amp; Data Science <span className="mx-1 text-gold-light sm:mx-1.5">|</span> Full-Stack Development{' '}
-              <span className="mx-1 text-gold-light sm:mx-1.5">|</span> Product Design
             </p>
           </div>
         </div>
 
-        {/* RIGHT COLUMN — Hero-Scale Dynamic Layered Photographic Collage */}
+        {/* HERO PHOTOGRAPH COMPOSITION — Sits Below Name on Mobile (zero overlap), Right Column on Desktop */}
         <div
           ref={rightColRef}
-          className="relative z-10 order-1 flex justify-center overflow-visible lg:order-2 lg:col-span-7 lg:justify-center"
+          className="relative z-20 order-2 flex justify-center overflow-visible py-1 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:justify-center lg:py-0"
         >
           <CrumplingPhotoFrame
             ref={photoRef}
@@ -411,26 +417,101 @@ export function GalleryOpening({ active = true, onNavigate }: GalleryOpeningProp
             onPhotoClick={triggerNextIdentity}
           />
         </div>
+
+        {/* HANGING CALENDAR IDENTITY CARD + DEGREE — Below Photo on Mobile, Bottom-Left on Desktop */}
+        <div
+          ref={cardStackRef}
+          className="relative z-20 order-3 flex flex-col items-center text-center lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:items-start lg:text-left"
+        >
+          {/* Physical Top-Hinged Desk Calendar Identity Card (click directly to advance) */}
+          <HangingIdentityCard
+            ref={cardRef}
+            identity={activeIdentity}
+            pointerOffset={pointerOffset}
+            disabled={isTransitioning}
+            isLastIdentity={isLastIdentity}
+            onCardClick={triggerNextIdentity}
+          />
+
+          {/* Floating Glassmorphic Discovery Hint (Optional manual control; never interferes with autoplay) */}
+          <div className="mt-2.5 flex min-h-[42px] items-center justify-center sm:mt-3 lg:justify-start">
+            <AnimatePresence mode="wait">
+              {(hintVisible || isLastIdentity) && !isTransitioning && (
+                <motion.div
+                  key={isLastIdentity ? 'hint-gateway' : `hint-${activeIdentity.id}`}
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -5, scale: 0.97 }}
+                  transition={{ duration: reducedMotion ? 0.01 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <motion.div
+                    animate={reducedMotion ? undefined : { y: [0, -3.5, 0] }}
+                    transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut', delay: 0.25 }}
+                  >
+                    <button
+                      type="button"
+                      disabled={isTransitioning}
+                      onClick={triggerNextIdentity}
+                      aria-label={
+                        isLastIdentity
+                          ? 'Discover the person behind the work — enter About section'
+                          : 'Curious to know me? Click here to reveal the next identity'
+                      }
+                      className="champagne-nav-btn paint-cta-sheen group inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-full border-[#efe0bb]/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-gold-light shadow-[0_14px_30px_-10px_rgba(0,0,0,0.85),0_0_24px_rgba(232,206,152,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#efe0bb] hover:text-ivory active:scale-95 disabled:opacity-60 sm:px-4.5"
+                    >
+                      <span className="font-editorial-italic gold-text-glow text-[13px] text-gold-light transition-colors group-hover:text-ivory sm:text-sm">
+                        {isLastIdentity
+                          ? 'Discover the person behind the work →'
+                          : 'Curious to know me? Click here ✨'}
+                      </span>
+                      {!isLastIdentity && (
+                        <motion.span
+                          aria-hidden="true"
+                          animate={reducedMotion ? undefined : { x: [0, 3.5, 0] }}
+                          transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+                          className="inline-flex items-center text-gold-light"
+                        >
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </motion.span>
+                      )}
+                    </button>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Persistent Academic Degree & Focus in Translucent Burgundy Glass */}
+          <div className="glass-maroon mt-2.5 inline-block rounded-xl px-3.5 py-2 sm:mt-5 sm:px-4 sm:py-2.5">
+            <h2 className="font-display gold-text-glow text-sm font-bold tracking-wide text-gold-light sm:text-xl">
+              B.E. Artificial Intelligence &amp; Data Science
+            </h2>
+            <p className="mt-0.5 text-[10.5px] font-semibold tracking-[0.04em] text-ivory/90 sm:text-[13px] sm:tracking-[0.05em]">
+              AI &amp; Data Science <span className="mx-1 text-gold-light sm:mx-1.5">|</span> Full-Stack Development{' '}
+              <span className="mx-1 text-gold-light sm:mx-1.5">|</span> Product Design
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Elegant Animated Navigation Cue -> About ("Discover my story ↓") */}
-      <div className="relative z-20 mx-auto mb-1 flex shrink-0 justify-center">
+      {/* Prominent Clickable "Click to Discover" -> About Transition Control (Visible Without Scrolling) */}
+      <div className="relative z-20 mx-auto mb-9 flex shrink-0 justify-center sm:mb-1">
         <button
           type="button"
           onClick={() => onNavigate('about')}
-          aria-label="Discover my story — continue to About"
-          className="group inline-flex flex-col items-center gap-1 rounded-full px-4 py-1 text-gold-light transition-colors hover:text-ivory focus-visible:ring-2 focus-visible:ring-gold"
+          aria-label="Click to Discover — continue to About"
+          className="champagne-nav-btn paint-cta-sheen group inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full px-5 py-1.5 text-gold-light transition-all duration-300 hover:-translate-y-0.5 hover:text-ivory active:scale-95 focus-visible:ring-2 focus-visible:ring-gold"
         >
-          <span className="font-editorial-italic text-sm tracking-wide sm:text-base">
-            Discover my story
+          <span className="font-editorial-italic gold-text-glow text-sm tracking-wide text-gold-light sm:text-base">
+            Click to Discover
           </span>
           <motion.span
             aria-hidden="true"
-            animate={reducedMotion ? undefined : { y: [0, 5, 0] }}
+            animate={reducedMotion ? undefined : { y: [0, 3, 0] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="project-glass-control flex h-6 w-6 items-center justify-center rounded-full text-gold-light transition-colors group-hover:text-ivory"
+            className="flex h-5 w-5 items-center justify-center rounded-full border border-[#efe0bb]/35 bg-[#f8f0e4]/[0.08] text-gold-light transition-colors group-hover:text-ivory"
           >
-            <ArrowDown className="h-3.5 w-3.5" />
+            <ArrowDown className="h-3 w-3" />
           </motion.span>
         </button>
       </div>

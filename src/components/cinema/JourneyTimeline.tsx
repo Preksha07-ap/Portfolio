@@ -57,19 +57,19 @@ const ROUTE_COORDS = [
 const CURVED_ROUTE_D =
   'M 56 10 C 56 26, 56 32, 56 40 C 56 78, 108 82, 108 120 C 108 158, 52 162, 52 200 C 52 238, 110 242, 110 280 C 110 318, 54 322, 54 360 C 54 398, 106 402, 106 440 C 106 478, 76 490, 76 520';
 
-// Mobile / Tablet horizontal winding trail SVG coordinates (viewBox 0 0 700 88)
+// Mobile / Tablet vertical winding S-curve trail SVG coordinates (viewBox 0 0 68 290)
 const MOBILE_ROUTE_COORDS = [
-  { x: 50, y: 56 },
-  { x: 150, y: 26 },
-  { x: 250, y: 58 },
-  { x: 350, y: 26 },
-  { x: 450, y: 58 },
-  { x: 550, y: 26 },
-  { x: 650, y: 52 },
+  { x: 22, y: 20 },
+  { x: 46, y: 62 },
+  { x: 22, y: 104 },
+  { x: 46, y: 146 },
+  { x: 22, y: 188 },
+  { x: 46, y: 230 },
+  { x: 34, y: 272 },
 ] as const;
 
 const MOBILE_CURVED_ROUTE_D =
-  'M 20 56 C 35 56, 42 56, 50 56 C 92 56, 108 26, 150 26 C 192 26, 208 58, 250 58 C 292 58, 308 26, 350 26 C 392 26, 408 58, 450 58 C 492 58, 508 26, 550 26 C 592 26, 610 52, 650 52';
+  'M 22 4 C 22 12, 22 16, 22 20 C 22 40, 46 42, 46 62 C 46 82, 22 84, 22 104 C 22 124, 46 126, 46 146 C 46 166, 22 168, 22 188 C 22 208, 46 210, 46 230 C 46 250, 34 256, 34 272';
 
 const AMBIENT_PARTICLES = [
   { left: '12%', top: '22%', size: 2.5, delay: 0 },
@@ -717,7 +717,7 @@ export function JourneyTimeline({ active = true, onNavigate }: JourneyTimelinePr
         mobileRoutePathRef.current,
         mobileOrbRef.current,
         MOBILE_ROUTE_COORDS,
-        'x',
+        'y',
         mobileStopLengthsRef,
         mobileArcLenRef,
         mobileRouteTweenRef,
@@ -885,7 +885,7 @@ export function JourneyTimeline({ active = true, onNavigate }: JourneyTimelinePr
   }, [activeMilestone?.id, reducedMotion]);
 
   return (
-    <div className="maroon-canvas-surface relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#280910] via-[#160509] to-[#0d0204] px-4 pb-5 pt-16 text-ivory sm:px-8 lg:px-12">
+    <div className="maroon-canvas-surface relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#280910] via-[#160509] to-[#0d0204] px-3.5 pb-16 pt-[calc(3.75rem+env(safe-area-inset-top))] text-ivory sm:px-8 lg:px-12 lg:pb-5 lg:pt-16">
       {/* Warm Wine & Champagne-Gold Atmospheric Backdrop + Luminous Refraction Curves */}
       <div
         aria-hidden="true"
@@ -947,81 +947,107 @@ export function JourneyTimeline({ active = true, onNavigate }: JourneyTimelinePr
 
       {/* Main Content Stage */}
       <div className="relative z-10 mx-auto my-2 flex w-full max-w-7xl flex-1 flex-col overflow-y-auto overflow-x-hidden py-1 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8 lg:overflow-visible">
-        {/* MOBILE / TABLET (< lg): Winding Horizontal Golden Trail Above Exhibition Panel */}
-        <div className="relative mb-3 w-full shrink-0 lg:hidden">
-          <div className="relative mx-auto h-[84px] w-full max-w-xl">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 700 88"
-              fill="none"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-              preserveAspectRatio="none"
-            >
-              <path
-                d={MOBILE_CURVED_ROUTE_D}
-                stroke="#d7b778"
-                strokeWidth="1.5"
-                strokeOpacity="0.22"
-                strokeLinecap="round"
-              />
-              <path
-                ref={mobileRoutePathRef}
-                d={MOBILE_CURVED_ROUTE_D}
-                stroke="#e8ce92"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-              <circle
-                ref={mobileOrbRef}
-                cx="50"
-                cy="56"
-                r="4"
-                fill="#f6e3b6"
-                opacity="0"
-                className="drop-shadow-[0_0_8px_rgba(246,227,182,0.95)]"
-              />
-            </svg>
+        {/* MOBILE / TABLET (< lg): Vertical Winding Golden Timeline */}
+        <div className="glass-maroon relative mb-3 w-full shrink-0 rounded-2xl p-3 sm:p-4 lg:hidden">
+          <div className="flex items-stretch gap-2.5 sm:gap-3.5">
+            {/* Winding Vertical S-Curve Golden Trail */}
+            <div className="relative h-[286px] w-[68px] shrink-0">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 68 290"
+                fill="none"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d={MOBILE_CURVED_ROUTE_D}
+                  stroke="#d7b778"
+                  strokeWidth="1.5"
+                  strokeOpacity="0.22"
+                  strokeLinecap="round"
+                />
+                <path
+                  ref={mobileRoutePathRef}
+                  d={MOBILE_CURVED_ROUTE_D}
+                  stroke="#e8ce92"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+                <circle
+                  ref={mobileOrbRef}
+                  cx="22"
+                  cy="20"
+                  r="4"
+                  fill="#f6e3b6"
+                  opacity="0"
+                  className="drop-shadow-[0_0_8px_rgba(246,227,182,0.95)]"
+                />
+              </svg>
 
-            {MOBILE_ROUTE_COORDS.map((coord, idx) => {
-              const isActive = idx === activeIndex;
-              const isVisited = idx <= furthestVisited;
-              const label =
-                idx < JOURNEY_MILESTONES.length
-                  ? JOURNEY_MILESTONES[idx].number
-                  : UNKNOWN_NEXT_CHAPTER.marker;
+              {MOBILE_ROUTE_COORDS.map((coord, idx) => {
+                const isActive = idx === activeIndex;
+                const isVisited = idx <= furthestVisited;
+                const isUnknown = idx === UNKNOWN_STEP_INDEX;
+                const milestone = !isUnknown ? JOURNEY_MILESTONES[idx] : null;
 
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => goToStep(idx)}
-                  aria-label={
-                    idx < JOURNEY_MILESTONES.length
-                      ? JOURNEY_MILESTONES[idx].title
-                      : UNKNOWN_NEXT_CHAPTER.label
-                  }
-                  aria-current={isActive ? 'step' : undefined}
-                  style={{
-                    left: `${((coord.x / 700) * 100).toFixed(2)}%`,
-                    top: `${((coord.y / 88) * 100).toFixed(2)}%`,
-                  }}
-                  className={`absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 focus-visible:ring-2 focus-visible:ring-gold ${
-                    isActive
-                      ? 'z-20 scale-115 border-gold-light bg-gradient-to-br from-[#681f28] to-[#2e0b12] text-gold-light shadow-[0_0_18px_rgba(215,183,120,0.8)]'
-                      : isVisited
-                        ? 'z-10 border-gold/65 bg-[#24080e] text-gold-light/90'
-                        : 'z-10 border-gold/25 bg-[#160508]/90 text-gold-light/45'
-                  }`}
-                >
-                  <StopGoldIcon index={idx} className="h-3.5 w-3.5" />
-                  <span className="sr-only">{label}</span>
-                </button>
-              );
-            })}
+                return (
+                  <button
+                    key={milestone?.id ?? 'whats-next-dot'}
+                    type="button"
+                    onClick={() => goToStep(idx)}
+                    aria-label={milestone ? milestone.title : UNKNOWN_NEXT_CHAPTER.label}
+                    aria-current={isActive ? 'step' : undefined}
+                    style={{
+                      left: `${((coord.x / 68) * 100).toFixed(2)}%`,
+                      top: `${((coord.y / 290) * 100).toFixed(2)}%`,
+                    }}
+                    className={`absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 focus-visible:ring-2 focus-visible:ring-gold ${
+                      isActive
+                        ? 'z-20 scale-115 border-gold-light bg-gradient-to-br from-[#681f28] to-[#2e0b12] text-gold-light shadow-[0_0_16px_rgba(215,183,120,0.85)]'
+                        : isVisited
+                          ? 'z-10 border-gold/65 bg-[#24080e] text-gold-light/90'
+                          : 'z-10 border-gold/25 bg-[#160508]/90 text-gold-light/45'
+                    }`}
+                  >
+                    <StopGoldIcon index={idx} className="h-3.5 w-3.5" />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Paired Vertical Chapter Selector Labels */}
+            <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
+              {MOBILE_ROUTE_COORDS.map((_coord, idx) => {
+                const isUnknown = idx === UNKNOWN_STEP_INDEX;
+                const milestone = !isUnknown ? JOURNEY_MILESTONES[idx] : null;
+                const isActive = idx === activeIndex;
+                const isVisited = idx <= furthestVisited;
+
+                return (
+                  <button
+                    key={milestone?.id ?? 'whats-next-row'}
+                    type="button"
+                    onClick={() => goToStep(idx)}
+                    aria-current={isActive ? 'step' : undefined}
+                    className={`flex min-h-[34px] w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-1 text-left transition-all active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-gold ${
+                      isActive
+                        ? 'border-[#efe0bb]/65 bg-[#541824]/55 text-ivory shadow-[0_8px_20px_-8px_rgba(0,0,0,0.8),0_0_16px_rgba(232,206,152,0.18)]'
+                        : isVisited
+                          ? 'border-[#efe0bb]/20 bg-[#2a0910]/35 text-ivory/82 hover:border-[#efe0bb]/45'
+                          : 'border-transparent bg-transparent text-ivory/52 hover:border-[#efe0bb]/25 hover:text-ivory/80'
+                    }`}
+                  >
+                    <span className="truncate font-display text-xs font-bold sm:text-sm">
+                      {milestone ? milestone.title : UNKNOWN_NEXT_CHAPTER.label}
+                    </span>
+                    <span className="shrink-0 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-gold-light/85">
+                      {milestone ? milestone.number : UNKNOWN_NEXT_CHAPTER.marker}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light/90">
-            {activeMilestone ? activeMilestone.title : UNKNOWN_NEXT_CHAPTER.label}
-          </p>
         </div>
 
         {/* DESKTOP (lg+): Left Winding River-Inspired Golden Route */}
@@ -1187,7 +1213,7 @@ export function JourneyTimeline({ active = true, onNavigate }: JourneyTimelinePr
             )}
 
       {/* Exhibition Content Stage */}
-            <div className="relative min-h-[340px] sm:min-h-[380px]">
+            <div className="relative min-h-[250px] sm:min-h-[360px]">
               <AnimatePresence mode="wait">
                 {activeMilestone ? (
                   <motion.div
@@ -1303,11 +1329,11 @@ export function JourneyTimeline({ active = true, onNavigate }: JourneyTimelinePr
           </div>
 
           {/* Lower-Right Section Navigation Control (After Milestone Content) */}
-          <div className="mt-3 flex justify-end">
+          <div className="mt-3 flex justify-center sm:justify-end">
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="champagne-nav-btn paint-cta-sheen group inline-flex cursor-pointer items-center gap-2.5 rounded-full px-5 py-2 text-xs font-semibold tracking-wide text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:text-gold-light focus-visible:ring-2 focus-visible:ring-gold"
+              className="champagne-nav-btn paint-cta-sheen group inline-flex min-h-[42px] cursor-pointer items-center gap-2.5 rounded-full px-5 py-2 text-xs font-semibold tracking-wide text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:text-gold-light active:scale-95 focus-visible:ring-2 focus-visible:ring-gold"
             >
               <span className="font-editorial-italic text-sm text-gold-light sm:text-base">
                 Personal Invitation

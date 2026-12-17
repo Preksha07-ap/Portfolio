@@ -472,7 +472,7 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
   const py = reducedMotion ? 0 : pointerOffset.y;
 
   return (
-    <div className="maroon-canvas-surface relative flex h-full w-full items-start justify-center overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#280a11] via-[#17060a] to-[#0f0306] px-5 pb-12 pt-16 text-ivory sm:px-8 lg:items-center lg:overflow-hidden lg:pb-8 lg:px-14">
+    <div className="maroon-canvas-surface relative flex h-full w-full items-start justify-center overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#280a11] via-[#17060a] to-[#0f0306] px-3.5 pb-16 pt-[calc(3.75rem+env(safe-area-inset-top))] text-ivory sm:px-8 lg:items-center lg:overflow-hidden lg:px-14 lg:pb-8 lg:pt-16">
       {/* Hidden SVG Paint-Mask & Temporary Paper-Fold Filter */}
       <svg className="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true">
         <defs>
@@ -569,14 +569,14 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
       </svg>
 
       {/* Editorial Composition: Integrated Portrait (40–45% Left) + Sequential Story (Right) */}
-      <div className="relative z-10 mx-auto grid w-full max-w-[1380px] grid-cols-1 items-center gap-7 py-2 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1380px] grid-cols-1 items-center gap-4 py-1 sm:gap-7 lg:grid-cols-12 lg:gap-10 lg:py-2">
         {/* LEFT SIDE (~42% width): Borderless Organic Paint-Masked Portrait Integrated into Canvas */}
         <div
           ref={portraitWrapRef}
           className="about-portrait relative flex items-center justify-center lg:col-span-5"
         >
           <div
-            className="relative flex w-full max-w-[320px] items-center justify-center sm:max-w-[400px] lg:max-w-none"
+            className="relative flex w-full max-w-[225px] items-center justify-center sm:max-w-[300px] lg:max-w-none"
             style={{ perspective: '1100px' }}
           >
             {/* Soft maroon ambient glow behind the integrated portrait */}
@@ -601,7 +601,7 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
               }}
             >
               <div
-                className="relative aspect-[3/4] w-full max-h-[540px]"
+                className="relative aspect-[4/4.3] max-h-[250px] w-full sm:max-h-[340px] lg:aspect-[3/4] lg:max-h-[540px]"
                 style={{
                   maskImage: `url(#${paintMaskId})`,
                   WebkitMaskImage: `url(#${paintMaskId})`,
@@ -701,21 +701,21 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
         </div>
 
         {/* RIGHT SIDE (~58% width): Primary Translucent Burgundy Glass Panel */}
-        <div className="about-editorial glass-primary relative flex flex-col justify-center overflow-hidden rounded-2xl p-5 sm:p-6 lg:col-span-7">
+        <div className="about-editorial glass-primary relative flex flex-col justify-center overflow-hidden rounded-2xl p-4 sm:p-6 lg:col-span-7">
           <span
             aria-hidden="true"
             className="glass-edge-reflection pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#efe0bb]/14 to-transparent"
           />
           {/* Top Heading + Discreet Story Controls */}
-          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-gold/25 pb-3.5">
+          <div className="flex flex-wrap items-end justify-between gap-2.5 border-b border-gold/25 pb-3 sm:gap-3 sm:pb-3.5">
             <div>
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-8 bg-gold-light/75" />
-                <p className="text-[10px] font-bold uppercase tracking-[0.34em] text-gold-light sm:text-xs">
+                <span aria-hidden="true" className="h-px w-6 bg-gold-light/75 sm:w-8" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light sm:text-xs sm:tracking-[0.34em]">
                   Chapter {activePoint.number} of 0{STORY_POINTS.length}
                 </p>
               </div>
-              <h2 className="font-display mt-1 text-3xl font-bold tracking-[0.04em] text-ivory sm:text-4xl lg:text-[2.65rem]">
+              <h2 className="font-display mt-1 text-2xl font-bold tracking-[0.04em] text-ivory sm:text-4xl lg:text-[2.65rem]">
                 A LITTLE MORE{' '}
                 <span className="font-editorial-italic gold-text-glow font-medium text-gold-light">
                   ABOUT ME
@@ -730,16 +730,16 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
                   type="button"
                   onClick={handleTogglePause}
                   aria-label={isPaused ? 'Continue story reveal' : 'Pause story reveal'}
-                  className="glass-maroon inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold text-gold-light transition-colors hover:border-gold-light hover:text-ivory focus-visible:ring-2 focus-visible:ring-gold"
+                  className="glass-maroon inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-gold-light transition-colors hover:border-gold-light hover:text-ivory active:scale-95 focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {isPaused ? (
                     <>
-                      <Play className="h-3 w-3" aria-hidden="true" />
+                      <Play className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Continue</span>
                     </>
                   ) : (
                     <>
-                      <Pause className="h-3 w-3" aria-hidden="true" />
+                      <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Pause</span>
                     </>
                   )}
@@ -749,9 +749,9 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
                   type="button"
                   onClick={handleReplay}
                   aria-label="Replay five-stage story animation"
-                  className="glass-maroon inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold text-gold-light transition-colors hover:border-gold-light hover:text-ivory focus-visible:ring-2 focus-visible:ring-gold"
+                  className="glass-maroon inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-gold-light transition-colors hover:border-gold-light hover:text-ivory active:scale-95 focus-visible:ring-2 focus-visible:ring-gold"
                 >
-                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Replay</span>
                 </button>
               )}
@@ -760,9 +760,9 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
                 <button
                   type="button"
                   onClick={handleShowAll}
-                  className="glass-maroon inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold text-ivory transition-colors hover:border-gold-light hover:text-gold-light focus-visible:ring-2 focus-visible:ring-gold"
+                  className="glass-maroon inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-gold-light hover:text-gold-light active:scale-95 focus-visible:ring-2 focus-visible:ring-gold"
                 >
-                  <Sparkles className="h-3 w-3 text-gold-light" aria-hidden="true" />
+                  <Sparkles className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
                   <span>Show all</span>
                 </button>
               )}
@@ -773,7 +773,7 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
           <div
             role="tablist"
             aria-label="About story stages"
-            className="mt-4 flex items-center gap-2"
+            className="mt-2.5 flex items-center gap-2 sm:mt-4"
           >
             {STORY_POINTS.map((pt, idx) => {
               const isActive = idx === currentStage;
@@ -786,7 +786,7 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
                   aria-selected={isActive}
                   aria-label={`Stage ${pt.number}: ${pt.title}`}
                   onClick={() => jumpToStage(idx)}
-                  className={`group flex flex-1 cursor-pointer flex-col gap-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold`}
+                  className={`group flex flex-1 cursor-pointer flex-col gap-1 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold`}
                 >
                   <span
                     className={`h-1 w-full rounded-full transition-all duration-300 ${
@@ -814,7 +814,7 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
           </div>
 
           {/* Vertical Story Timeline Container */}
-          <div className="relative mt-5 pl-7 sm:pl-9">
+          <div className="relative mt-3.5 pl-7 sm:mt-5 sm:pl-9">
             <div
               aria-hidden="true"
               className="absolute bottom-2 left-[10px] top-2 w-px bg-gold/18 sm:left-[12px]"
@@ -825,8 +825,8 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
               className="absolute bottom-2 left-[10px] top-2 w-[1.5px] bg-gradient-to-b from-gold-light via-gold to-gold/30 sm:left-[12px]"
             />
 
-            {/* PROMINENT ACTIVE STORY POINT (Large 20–24px heading, 16–18px readable body) */}
-            <div className="relative min-h-[140px] sm:min-h-[155px]">
+            {/* PROMINENT ACTIVE STORY POINT */}
+            <div className="relative min-h-[110px] sm:min-h-[148px]">
               <span
                 aria-hidden="true"
                 className="absolute -left-7 top-1.5 flex h-5 w-5 scale-110 items-center justify-center rounded-full border border-gold-light bg-[#3f121b] shadow-[0_0_16px_rgba(215,183,120,0.7)] sm:-left-9"
@@ -866,7 +866,7 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
                     <span className="text-ivory">{activePoint.title}</span>
                   </p>
 
-                  <p className="mt-3 max-w-2xl text-base leading-relaxed text-ivory/95 sm:text-[17px] lg:text-[18px] lg:leading-[1.7]">
+                  <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ivory/95 sm:mt-3 sm:text-[17px] lg:text-[18px] lg:leading-[1.7]">
                     {activePoint.body}
                   </p>
                 </motion.div>
@@ -893,15 +893,15 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
                         <button
                           type="button"
                           onClick={() => jumpToStage(ptIdx)}
-                          className="flex w-full cursor-pointer items-baseline gap-2 text-left text-xs text-ivory/50 transition-colors hover:text-ivory/90 focus-visible:ring-2 focus-visible:ring-gold sm:text-[13px]"
+                          className="flex w-full cursor-pointer flex-wrap items-baseline gap-x-2 gap-y-0.5 py-0.5 text-left text-xs text-ivory/55 transition-colors hover:text-ivory/90 focus-visible:ring-2 focus-visible:ring-gold sm:flex-nowrap sm:text-[13px]"
                         >
                           <span className="font-editorial-italic shrink-0 text-gold-light/70">
                             {pt.number}
                           </span>
-                          <span className="shrink-0 font-semibold uppercase tracking-[0.14em] text-gold-light/70">
+                          <span className="shrink-0 font-semibold uppercase tracking-[0.14em] text-gold-light/75">
                             {pt.title}
                           </span>
-                          <span className="truncate text-ivory/45">{pt.body}</span>
+                          <span className="line-clamp-1 text-ivory/50 sm:truncate">{pt.body}</span>
                         </button>
                       </li>
                     );
@@ -912,14 +912,14 @@ export function AboutMoment({ active = true, onNavigate }: AboutMomentProps) {
           </div>
 
           {/* Resume CTA + "Explore My Projects →" Navigation Control */}
-          <div className="mt-6 border-t border-gold/25 pt-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <ResumeButton variant="pill" />
+          <div className="mt-5 border-t border-gold/25 pt-4 sm:mt-6">
+            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+              <ResumeButton variant="pill" className="justify-center" />
 
               <button
                 type="button"
                 onClick={() => onNavigate('projects')}
-                className="champagne-nav-btn paint-cta-sheen group relative inline-flex cursor-pointer items-center gap-2.5 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:text-gold-light focus-visible:ring-2 focus-visible:ring-gold"
+                className="champagne-nav-btn paint-cta-sheen group relative inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-2.5 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:text-gold-light active:scale-95 focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <span className="font-editorial-italic text-sm text-gold-light sm:text-base">
                   Explore My Projects

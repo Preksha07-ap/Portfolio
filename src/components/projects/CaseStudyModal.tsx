@@ -192,15 +192,17 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         {/* Footer links */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gold/30 bg-parchment/90 px-5 py-4 sm:px-8">
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={project.repository}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-mahogany px-4 py-2 text-xs font-semibold tracking-wider text-ivory transition-colors hover:bg-maroon"
-            >
-              <Github className="h-4 w-4 text-gold-light" aria-hidden="true" />
-              <span>GitHub Repository</span>
-            </a>
+            {project.repository && (
+              <a
+                href={project.repository}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-mahogany px-4 py-2 text-xs font-semibold tracking-wider text-ivory transition-colors hover:bg-maroon"
+              >
+                <Github className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                <span>GitHub Repository</span>
+              </a>
+            )}
             {project.liveDemo && (
               <a
                 href={project.liveDemo}

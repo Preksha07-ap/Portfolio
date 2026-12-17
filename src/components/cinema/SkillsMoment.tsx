@@ -9,6 +9,7 @@ import {
   FolderKanban,
   RotateCcw,
   Sparkles,
+  X,
 } from 'lucide-react';
 import { SectionId } from '../../hooks/useActiveSection';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -460,13 +461,14 @@ export function SkillsMoment({ active = true, onNavigate }: SkillsMomentProps) {
       const dist = Math.hypot(dx, dy) || 1;
       const nx = -dy / dist;
       const ny = dx / dist;
+      const arcCap = Math.min(95, Math.max(36, stageLocalW * 0.24));
       const arcMagnitude =
-        Math.min(95, dist * 0.28) * (idx % 2 === 0 ? 1 : -0.75) + item.curveSwirl * 0.4;
+        Math.min(arcCap, dist * 0.25) * (idx % 2 === 0 ? 1 : -0.75) + item.curveSwirl * 0.35;
 
       let ctrlX = originX + dx * 0.48 + nx * arcMagnitude;
       const ctrlY = originY + dy * 0.48 + ny * arcMagnitude;
 
-      ctrlX = Math.max(24, Math.min(stageLocalW - 24, ctrlX));
+      ctrlX = Math.max(18, Math.min(stageLocalW - 18, ctrlX));
 
       targets[item.key] = { x: tx, y: ty, ctrlX, ctrlY };
     });
@@ -732,7 +734,7 @@ export function SkillsMoment({ active = true, onNavigate }: SkillsMomentProps) {
   return (
     <div
       ref={stageRef}
-      className="maroon-canvas-surface relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#280a11] via-[#17060a] to-[#0f0306] px-4 pb-6 pt-16 text-ivory sm:px-8 lg:px-12"
+      className="maroon-canvas-surface relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#280a11] via-[#17060a] to-[#0f0306] px-3.5 pb-16 pt-[calc(3.75rem+env(safe-area-inset-top))] text-ivory sm:px-8 lg:px-12 lg:pb-6 lg:pt-16"
     >
       {/* Atmospheric Maroon & Champagne-Gold Spotlights + Back Curves for Frosted Refraction */}
       <div
@@ -915,10 +917,12 @@ export function SkillsMoment({ active = true, onNavigate }: SkillsMomentProps) {
                   ref={(el) => {
                     panelRefs.current[cat.id] = el;
                   }}
-                  className={`relative z-20 lg:absolute ${cat.posClass}`}
-                  style={{
-                    transform: `rotate(${cat.tiltDeg}deg)`,
-                  }}
+                  className={`skill-tilt-panel relative z-20 lg:absolute ${cat.posClass}`}
+                  style={
+                    {
+                      '--skill-tilt': `${cat.tiltDeg}deg`,
+                    } as React.CSSProperties
+                  }
                 >
                   <div
                     ref={(el) => {
@@ -965,10 +969,15 @@ export function SkillsMoment({ active = true, onNavigate }: SkillsMomentProps) {
                         </h3>
                       </div>
 
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#efe0bb]/35 bg-[#f8f0e4]/[0.07] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-gold-light backdrop-blur-sm">
-                        <CheckCircle2 className="h-2.5 w-2.5" aria-hidden="true" />
-                        <span>{cat.technologies.length} Verified</span>
-                      </span>
+                      <div className="flex shrink-0 flex-col items-end gap-1">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#efe0bb]/35 bg-[#f8f0e4]/[0.07] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-gold-light backdrop-blur-sm">
+                          <CheckCircle2 className="h-2.5 w-2.5" aria-hidden="true" />
+                          <span>{cat.technologies.length} Verified</span>
+                        </span>
+                        <span className="text-[9.5px] font-medium text-ivory/70 lg:hidden">
+                          Tap to inspect →
+                        </span>
+                      </div>
                     </div>
 
                     {/* Technology Logo Grid Inside Translucent Frosted Panel */}
@@ -987,7 +996,7 @@ export function SkillsMoment({ active = true, onNavigate }: SkillsMomentProps) {
                               name={tech}
                               className="h-5 w-5 shrink-0 drop-shadow-[0_0_8px_rgba(232,206,152,0.28)] sm:h-6 sm:w-6"
                             />
-                            <span className="mt-1 w-full break-words text-[9px] font-semibold leading-[1.15] text-ivory/92 sm:text-[9.5px]">
+                            <span className="mt-1 w-full break-words text-[10px] font-semibold leading-[1.15] text-ivory/95 sm:text-[9.5px]">
                               {tech}
                             </span>
                           </div>
@@ -1021,11 +1030,11 @@ export function SkillsMoment({ active = true, onNavigate }: SkillsMomentProps) {
       </div>
 
       {/* Bottom Signature Navigation to Journey */}
-      <div className="relative z-20 mx-auto mt-1 flex w-full max-w-7xl shrink-0 justify-end">
+      <div className="relative z-20 mx-auto mt-1.5 flex w-full max-w-7xl shrink-0 justify-center sm:justify-end">
         <button
           type="button"
           onClick={() => onNavigate('sketchbook')}
-          className="champagne-nav-btn paint-cta-sheen group inline-flex cursor-pointer items-center gap-2.5 rounded-full px-5 py-2 text-xs font-semibold tracking-wide text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:text-gold-light focus-visible:ring-2 focus-visible:ring-gold"
+          className="champagne-nav-btn paint-cta-sheen group inline-flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-full px-5 py-2 text-xs font-semibold tracking-wide text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:text-gold-light active:scale-95 focus-visible:ring-2 focus-visible:ring-gold"
         >
           <span className="font-editorial-italic text-sm text-gold-light sm:text-base">
             Continue My Journey
@@ -1073,13 +1082,13 @@ export function SkillsMoment({ active = true, onNavigate }: SkillsMomentProps) {
               onClick={(e) => e.stopPropagation()}
               className="project-glass-center pointer-events-auto relative max-h-[82dvh] w-full max-w-2xl overflow-y-auto rounded-2xl p-5 sm:p-6"
             >
-              {/* Top-Left Return-to-Overview Control (Closes Category Without Section Navigation) */}
-              <div className="mb-3 flex items-center justify-between gap-3">
+              {/* Top-Left Return-to-Overview Control + Mobile Close Control */}
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
                 <button
                   type="button"
                   onClick={handleReturnToOverview}
                   aria-label="Back to all skills overview"
-                  className="champagne-nav-btn paint-cta-sheen group inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide text-gold-light transition-all hover:text-ivory focus-visible:ring-2 focus-visible:ring-gold"
+                  className="champagne-nav-btn paint-cta-sheen group inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide text-gold-light transition-all hover:text-ivory active:scale-95 focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <ArrowLeft
                     className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -1088,9 +1097,19 @@ export function SkillsMoment({ active = true, onNavigate }: SkillsMomentProps) {
                   <span>All Skills</span>
                 </button>
 
-                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-light/85">
-                  {previewCategory.eyebrow}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-light/85 sm:inline">
+                    {previewCategory.eyebrow}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleReturnToOverview}
+                    aria-label="Close skill category details"
+                    className="project-glass-control inline-flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-full p-1.5 text-gold-light transition-colors hover:text-ivory active:scale-95 focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
 
               {/* Preview Header */}

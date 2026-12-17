@@ -56,7 +56,7 @@ const UPCOMING_MEMORY_SLOTS: MemoryLayerStyle[] = [
     aspectClass: 'aspect-[4/4.3]',
     radiusClass: 'rounded-2xl',
     desktop: { x: 148, y: -42, rotate: 6, scale: 0.96, opacity: 0.86 },
-    mobile: { x: 42, y: -14, rotate: 4.5, scale: 0.9, opacity: 0.8 },
+    mobile: { x: 26, y: -10, rotate: 4.5, scale: 0.88, opacity: 0.82 },
     zIndex: 20,
   },
   // Second upcoming photograph (offset 2): wider edge peeking naturally behind lower-left
@@ -65,7 +65,7 @@ const UPCOMING_MEMORY_SLOTS: MemoryLayerStyle[] = [
     aspectClass: 'aspect-[16/11]',
     radiusClass: 'rounded-lg',
     desktop: { x: -136, y: 66, rotate: -6.5, scale: 0.92, opacity: 0.72 },
-    mobile: { x: -36, y: 16, rotate: -5, scale: 0.88, opacity: 0.68 },
+    mobile: { x: -24, y: 12, rotate: -4.5, scale: 0.86, opacity: 0.72 },
     zIndex: 16,
   },
 ];
@@ -110,7 +110,11 @@ export const CrumplingPhotoFrame = forwardRef<CrumplingPhotoHandle, CrumplingPho
     useEffect(() => {
       const onResize = () => setIsWide(window.innerWidth >= 640);
       window.addEventListener('resize', onResize, { passive: true });
-      return () => window.removeEventListener('resize', onResize);
+      return () => {
+        window.removeEventListener('resize', onResize);
+        activeTlRef.current?.kill();
+        activeTlRef.current = null;
+      };
     }, []);
 
     useImperativeHandle(ref, () => ({
@@ -406,6 +410,7 @@ export const CrumplingPhotoFrame = forwardRef<CrumplingPhotoHandle, CrumplingPho
         if (photoSheetRef.current) {
           gsap.set(photoSheetRef.current, {
             clearProps: 'width,height,borderRadius,rotationX,rotationY,rotationZ,x,y',
+            transformOrigin: '50% 50%',
             clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
             opacity: 1,
             scale: 1,
@@ -466,7 +471,7 @@ export const CrumplingPhotoFrame = forwardRef<CrumplingPhotoHandle, CrumplingPho
         {/* Hero-Scale Layered Photographic Composition */}
         <div
           ref={stageWrapRef}
-          className="relative flex aspect-[13/10] w-full items-center justify-center overflow-visible sm:aspect-[4/3] lg:h-[430px] xl:h-[490px] lg:aspect-auto"
+          className="relative mx-auto flex h-[178px] w-full max-w-[320px] items-center justify-center overflow-visible sm:h-[275px] sm:max-w-[460px] lg:h-[430px] lg:max-w-none xl:h-[490px]"
           style={{
             transform: `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`,
             transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -577,18 +582,22 @@ export const CrumplingPhotoFrame = forwardRef<CrumplingPhotoHandle, CrumplingPho
             title="Click photograph to crumple and reveal next identity"
             aria-label={`${activeIdentity.photoCaption}. Click photograph to crumple and reveal next identity.`}
             className="group relative z-30 flex h-full w-[90%] cursor-pointer items-center justify-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-wait sm:w-[86%] lg:w-[85%]"
-            style={{ perspective: '1100px' }}
           >
-            {/* Crumpling Photographic Sheet */}
+            {/* Non-button 3D Perspective Stage */}
             <div
-              ref={photoSheetRef}
-              style={{
-                transformOrigin: '50% 50%',
-                clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-                filter: isCrumpling ? `url(#${filterId})` : 'none',
-              }}
-              className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-gold-light/45 bg-[#160509] shadow-[0_34px_76px_-14px_rgba(0,0,0,0.94),0_0_28px_rgba(215,183,120,0.16)] transition-shadow duration-300 group-hover:border-gold-light/80 group-hover:shadow-[0_38px_84px_-14px_rgba(0,0,0,0.96),0_0_32px_rgba(215,183,120,0.26)]"
+              className="relative flex h-full w-full items-center justify-center"
+              style={{ perspective: '1250px', transformStyle: 'preserve-3d' }}
             >
+              {/* Crumpling Photographic Sheet */}
+              <div
+                ref={photoSheetRef}
+                style={{
+                  transformOrigin: '50% 50%',
+                  clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+                  filter: isCrumpling ? `url(#${filterId})` : 'none',
+                }}
+                className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-gold-light/45 bg-[#160509] shadow-[0_34px_76px_-14px_rgba(0,0,0,0.94),0_0_28px_rgba(215,183,120,0.16)] transition-shadow duration-300 group-hover:border-gold-light/80 group-hover:shadow-[0_38px_84px_-14px_rgba(0,0,0,0.96),0_0_32px_rgba(215,183,120,0.26)]"
+              >
               {activeIdentity.photo && (
                 <>
                   <img
@@ -601,6 +610,7 @@ export const CrumplingPhotoFrame = forwardRef<CrumplingPhotoHandle, CrumplingPho
                   <img
                     src={activeIdentity.photo}
                     alt={activeIdentity.photoAlt}
+                    fetchPriority="high"
                     className="relative z-10 h-full w-full object-contain drop-shadow-[0_14px_30px_rgba(0,0,0,0.75)]"
                   />
                 </>
@@ -678,6 +688,7 @@ export const CrumplingPhotoFrame = forwardRef<CrumplingPhotoHandle, CrumplingPho
                   background: 'linear-gradient(315deg, #f8ecd7 0%, #e1caa3 58%, #b29265 100%)',
                 }}
               />
+            </div>
             </div>
 
             {/* Subtle ANVESHAN Detail Pill (Entrepreneurial Thinker only) */}

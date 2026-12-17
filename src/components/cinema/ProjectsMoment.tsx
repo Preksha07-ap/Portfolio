@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -119,35 +120,84 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
           controls={expanded}
           muted={!expanded}
           playsInline
-          preload="metadata"
+          preload={expanded ? 'metadata' : 'none'}
           className="h-full w-full bg-black object-cover object-top"
         />
+      );
+    }
+
+    if (project.id === 'anvaya') {
+      return (
+        <div
+          className={`flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#521824]/45 via-[#2e0b13]/52 to-[#190509]/60 p-3 text-left text-ivory backdrop-blur-md sm:p-5 ${
+            expanded ? '' : 'pb-9 sm:pb-10'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2 border-b border-[#efe0bb]/25 pb-1.5 sm:pb-2">
+            <span className="inline-flex min-w-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-light sm:text-[11px] sm:tracking-[0.14em]">
+              <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">Offline Architecture</span>
+            </span>
+            <span className="font-editorial-italic shrink-0 text-[11px] text-ivory/85 sm:text-xs">
+              English · ಕನ್ನಡ
+            </span>
+          </div>
+
+          <div className="my-1.5 grid grid-cols-2 gap-2 text-xs sm:my-2 sm:gap-2.5">
+            <div className="rounded-lg border border-[#efe0bb]/20 bg-[#f8f0e4]/[0.06] p-2 backdrop-blur-md sm:p-3">
+              <p className="truncate text-[11px] font-semibold text-gold-light sm:text-xs">
+                Path A · Context Math
+              </p>
+              <p className="mt-0.5 text-[10px] leading-snug text-ivory/85 sm:mt-1 sm:text-[11px]">
+                Local vision, Python math &amp; BKT
+              </p>
+            </div>
+            <div className="rounded-lg border border-[#efe0bb]/20 bg-[#f8f0e4]/[0.06] p-2 backdrop-blur-md sm:p-3">
+              <p className="truncate text-[11px] font-semibold text-gold-light sm:text-xs">
+                Path B · NCERT RAG
+              </p>
+              <p className="mt-0.5 text-[10px] leading-snug text-ivory/85 sm:mt-1 sm:text-[11px]">
+                SQLite vector citations &amp; analytics
+              </p>
+            </div>
+          </div>
+        </div>
       );
     }
 
     // FitProfile (In Progress) — translucent burgundy glass workflow preview
     return (
       <div
-        className={`flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#521824]/45 via-[#2e0b13]/52 to-[#190509]/60 p-4 text-left text-ivory backdrop-blur-md sm:p-5 ${
-          expanded ? '' : 'pb-8 sm:pb-10'
+        className={`flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#521824]/45 via-[#2e0b13]/52 to-[#190509]/60 p-3 text-left text-ivory backdrop-blur-md sm:p-5 ${
+          expanded ? '' : 'pb-9 sm:pb-10'
         }`}
       >
-        <div className="flex items-center justify-between border-b border-[#efe0bb]/25 pb-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-light">
-            <Ruler className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Size Matching Architecture</span>
+        <div className="flex items-center justify-between gap-2 border-b border-[#efe0bb]/25 pb-1.5 sm:pb-2">
+          <span className="inline-flex min-w-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-light sm:text-[11px] sm:tracking-[0.14em]">
+            <Ruler className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">Size Matching</span>
           </span>
-          <span className="font-editorial-italic text-xs text-ivory/85">10 User Interviews</span>
+          <span className="font-editorial-italic shrink-0 text-[11px] text-ivory/85 sm:text-xs">
+            10 User Interviews
+          </span>
         </div>
 
-        <div className="my-2 grid grid-cols-2 gap-2.5 text-xs">
-          <div className="rounded-lg border border-[#efe0bb]/20 bg-[#f8f0e4]/[0.06] p-2.5 backdrop-blur-md sm:p-3">
-            <p className="font-semibold text-gold-light">Shopper Flow</p>
-            <p className="mt-1 text-[11px] text-ivory/85">Universal size-chart matching</p>
+        <div className="my-1.5 grid grid-cols-2 gap-2 text-xs sm:my-2 sm:gap-2.5">
+          <div className="rounded-lg border border-[#efe0bb]/20 bg-[#f8f0e4]/[0.06] p-2 backdrop-blur-md sm:p-3">
+            <p className="truncate text-[11px] font-semibold text-gold-light sm:text-xs">
+              Shopper Flow
+            </p>
+            <p className="mt-0.5 text-[10px] leading-snug text-ivory/85 sm:mt-1 sm:text-[11px]">
+              Universal size-chart matching
+            </p>
           </div>
-          <div className="rounded-lg border border-[#efe0bb]/20 bg-[#f8f0e4]/[0.06] p-2.5 backdrop-blur-md sm:p-3">
-            <p className="font-semibold text-gold-light">Seller Flow</p>
-            <p className="mt-1 text-[11px] text-ivory/85">AI-assisted measurement workflow</p>
+          <div className="rounded-lg border border-[#efe0bb]/20 bg-[#f8f0e4]/[0.06] p-2 backdrop-blur-md sm:p-3">
+            <p className="truncate text-[11px] font-semibold text-gold-light sm:text-xs">
+              Seller Flow
+            </p>
+            <p className="mt-0.5 text-[10px] leading-snug text-ivory/85 sm:mt-1 sm:text-[11px]">
+              AI-assisted measurement workflow
+            </p>
           </div>
         </div>
       </div>
@@ -155,7 +205,7 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
   };
 
   return (
-    <div className="maroon-canvas-surface relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#2a0a12] via-[#170509] to-[#0b0204] px-4 pb-12 pt-16 text-ivory sm:px-8">
+    <div className="maroon-canvas-surface relative flex h-full w-full flex-col justify-between overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#2a0a12] via-[#170509] to-[#0b0204] px-3.5 pb-16 pt-[calc(3.75rem+env(safe-area-inset-top))] text-ivory sm:px-8 sm:pb-14 lg:overflow-hidden lg:pb-12 lg:pt-16">
       {/* Multi-Layered Luminous Burgundy & Champagne Background Blooms (Refracts Through Glass Cards) */}
       <div
         aria-hidden="true"
@@ -238,7 +288,7 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
-          className={`relative flex h-[380px] w-full select-none items-center justify-center overflow-visible touch-pan-y transition-all duration-500 sm:h-[440px] lg:h-[490px] ${
+          className={`relative flex h-[340px] w-full select-none items-center justify-center overflow-visible touch-pan-y transition-all duration-500 sm:h-[440px] lg:h-[490px] ${
             selectedProject
               ? 'pointer-events-none scale-95 opacity-10 blur-[3px]'
               : 'cursor-grab opacity-100 active:cursor-grabbing'
@@ -278,7 +328,7 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
                   transformStyle: 'preserve-3d',
                   pointerEvents: visible && !selectedProject ? 'auto' : 'none',
                 }}
-                className="absolute flex w-[84vw] max-w-[350px] flex-col items-center sm:w-[70vw] sm:max-w-[580px] lg:max-w-[660px]"
+                className="absolute flex w-[88vw] max-w-[360px] flex-col items-center sm:w-[70vw] sm:max-w-[580px] lg:max-w-[660px]"
               >
                 <button
                   type="button"
@@ -332,24 +382,38 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
                   </div>
 
                   {/* Translucent Frosted Glass Plaque */}
-                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[#efe0bb]/14 bg-[#f8f0e4]/[0.04] px-3 py-2 backdrop-blur-sm">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-display truncate text-xl font-bold text-ivory transition-colors group-hover:text-gold-light sm:text-2xl">
-                          {project.title}
-                        </h3>
-                        {project.demoVideo && (
-                          <Film className="h-3.5 w-3.5 shrink-0 text-gold-light" aria-hidden="true" />
-                        )}
+                  <div className="mt-2.5 rounded-xl border border-[#efe0bb]/14 bg-[#f8f0e4]/[0.04] px-3 py-2 backdrop-blur-sm sm:mt-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <h3 className="font-display truncate text-lg font-bold text-ivory transition-colors group-hover:text-gold-light sm:text-2xl">
+                            {project.title}
+                          </h3>
+                          {project.demoVideo && (
+                            <Film className="h-3.5 w-3.5 shrink-0 text-gold-light" aria-hidden="true" />
+                          )}
+                        </div>
+                        <p className="truncate text-xs text-ivory/82">{project.category}</p>
                       </div>
-                      <p className="truncate text-xs text-ivory/80">{project.category}</p>
+
+                      <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
+                        {project.technologies.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-[#efe0bb]/25 bg-[#f8f0e4]/[0.07] px-2.5 py-0.5 text-[10px] font-medium text-gold-light backdrop-blur-md"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
                     </div>
 
-                    <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
+                    {/* Readable Tech Tags on Narrow Mobile Viewports */}
+                    <div className="mt-1.5 flex flex-wrap gap-1 sm:hidden">
                       {project.technologies.slice(0, 3).map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-[#efe0bb]/25 bg-[#f8f0e4]/[0.07] px-2.5 py-0.5 text-[10px] font-medium text-gold-light backdrop-blur-md"
+                          className="rounded-full border border-[#efe0bb]/25 bg-[#f8f0e4]/[0.07] px-2 py-0.5 text-[10px] font-medium text-gold-light backdrop-blur-md"
                         >
                           {tech}
                         </span>
@@ -364,12 +428,12 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
 
         {/* Frosted Burgundy Glass Navigation Bar */}
         {!selectedProject && (
-          <div className="mt-2 flex max-w-full items-center justify-center gap-2 sm:mt-3 sm:gap-3">
+          <div className="mt-2 flex w-full max-w-full items-center justify-center gap-1.5 sm:mt-3 sm:gap-3">
             <button
               type="button"
               onClick={stepPrev}
               aria-label="Previous project exhibit"
-              className="project-glass-control paint-cta-sheen inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-ivory transition-all hover:text-gold-light sm:px-4"
+              className="project-glass-control paint-cta-sheen inline-flex min-h-[38px] min-w-[38px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold text-ivory transition-all hover:text-gold-light active:scale-95 sm:min-h-0 sm:min-w-0 sm:px-4"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Prev</span>
@@ -378,7 +442,7 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
             <div
               role="tablist"
               aria-label="Select project exhibit"
-              className="project-glass-control flex max-w-[calc(100vw-8.5rem)] items-center gap-1 overflow-x-auto rounded-full px-2 py-1 sm:max-w-none sm:gap-1.5 sm:px-2.5 sm:py-1.5"
+              className="project-glass-control flex max-w-[calc(100vw-7.5rem)] items-center gap-1 overflow-x-auto rounded-full px-2 py-1 sm:max-w-none sm:gap-1.5 sm:px-2.5 sm:py-1.5"
             >
               {PROJECTS.map((proj, idx) => {
                 const active = idx === activeIndex;
@@ -390,7 +454,7 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
                     aria-selected={active}
                     onClick={() => goToIndex(idx)}
                     aria-label={`View ${proj.title}`}
-                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all ${
+                    className={`min-h-[30px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all ${
                       active
                         ? 'border border-[#efe0bb]/55 bg-[#f8f0e4]/[0.16] text-gold-light shadow-[inset_0_1px_0_rgba(248,240,228,0.28)]'
                         : 'text-ivory/75 hover:text-gold-light'
@@ -415,7 +479,7 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
               type="button"
               onClick={stepNext}
               aria-label="Next project exhibit"
-              className="project-glass-control paint-cta-sheen inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-ivory transition-all hover:text-gold-light sm:px-4"
+              className="project-glass-control paint-cta-sheen inline-flex min-h-[38px] min-w-[38px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold text-ivory transition-all hover:text-gold-light active:scale-95 sm:min-h-0 sm:min-w-0 sm:px-4"
             >
               <span className="hidden sm:inline">Next</span>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -456,7 +520,7 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={reducedMotion ? undefined : { opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="project-glass-center absolute inset-x-0 z-40 mx-auto max-h-[calc(100dvh-10rem)] w-full max-w-6xl overflow-y-auto rounded-2xl p-4 sm:p-7"
+              className="project-glass-center fixed inset-x-3 bottom-14 top-20 z-40 mx-auto max-h-[calc(100dvh-8.5rem)] w-auto max-w-6xl overflow-y-auto rounded-2xl p-4 sm:absolute sm:inset-x-0 sm:bottom-auto sm:top-auto sm:w-full sm:p-7"
             >
               <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
                 {/* Visual Surface + Action Bar + Extra Case Study Highlights */}
@@ -470,15 +534,17 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <a
-                      href={selectedProject.repository}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="paint-cta-sheen inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-[#2a0d13] px-4 py-2 text-xs font-semibold text-gold-light transition-colors hover:bg-maroon hover:text-ivory"
-                    >
-                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>GitHub Repository</span>
-                    </a>
+                    {selectedProject.repository && (
+                      <a
+                        href={selectedProject.repository}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="paint-cta-sheen inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-[#2a0d13] px-4 py-2 text-xs font-semibold text-gold-light transition-colors hover:bg-maroon hover:text-ivory"
+                      >
+                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>GitHub Repository</span>
+                      </a>
+                    )}
 
                     {selectedProject.liveDemo && (
                       <a
@@ -562,13 +628,13 @@ export function ProjectsMoment({ onNavigate }: ProjectsMomentProps) {
                     </div>
                     <div className="glass-maroon rounded-xl p-3.5">
                       <p className="font-semibold uppercase tracking-wider text-gold-light">
-                        Solution
+                        {selectedProject.solutionLabel ?? 'Solution'}
                       </p>
                       <p className="mt-1 text-ivory/90">{selectedProject.solution}</p>
                     </div>
                     <div className="glass-maroon rounded-xl p-3.5">
                       <p className="font-semibold uppercase tracking-wider text-gold-light">
-                        My Contribution
+                        {selectedProject.contributionLabel ?? 'My Contribution'}
                       </p>
                       <p className="mt-1 text-ivory/90">{selectedProject.contribution}</p>
                     </div>
